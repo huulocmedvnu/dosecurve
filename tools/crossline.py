@@ -35,7 +35,7 @@ for lab, d in [("K562", K), ("RPE1", R)]:
     b = s[(s.em == "buffered") & (s.tm_ctrl >= 0.5)]
     print(f"  EM buffered in safe with graded target knockdown: {b.graded.mean():.2f} (n {len(b)})")
 
-both = K.join(R, lsuffix="_k", rsuffix="_r", how="inner")
+both = K.merge(R, left_index=True, right_index=True, suffixes=("_k", "_r"), how="inner")
 print(f"\ngenes with a phenotype in both lines: {len(both)}")
 for lab, sub in [("all shared", both), ("safe in both", both[both.safe_k & both.safe_r])]:
     if len(sub) < 5:

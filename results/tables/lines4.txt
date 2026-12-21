@@ -1,0 +1,23 @@
+  line tp53  phenotype  safe  safe_frac  song_buffered  song_sensitive  mix_buffered  mix_sensitive  em_buffered  em_sensitive
+  K562  mut       1033   463      0.448          0.266           0.153         0.233          0.130        0.317         0.002
+Jurkat  mut       1418   780      0.550          0.176           0.109         0.138          0.117        0.135         0.013
+  RPE1   wt       1302   669      0.514          0.146           0.066         0.132          0.061        0.160         0.007
+ HepG2   wt        839   361      0.430          0.191           0.122         0.177          0.119        0.205         0.008
+K562: EM buffered among all phenotype groups 0.284
+Jurkat: EM buffered among all phenotype groups 0.138
+RPE1: EM buffered among all phenotype groups 0.159
+HepG2: EM buffered among all phenotype groups 0.218
+              family  K562_n  K562_buf  K562_rel  Jurkat_n  Jurkat_buf  Jurkat_rel  RPE1_n  RPE1_buf  RPE1_rel  HepG2_n  HepG2_buf  HepG2_rel  mut_buf  wt_buf  n_mut  n_wt  fisher_p
+          proteasome      18      0.67      2.35         7        0.29        2.08       9      1.00      6.29       12       0.58       2.67     0.56    0.76     25    21      0.22
+          RNA Pol II       9      0.56      1.96         2        0.50        3.64       4      0.25      1.57        7       0.86       3.93     0.55    0.64     11    11      1.00
+       RNA Pol I/III      10      0.20      0.71         9        0.00        0.00       3      0.00      0.00        7       0.14       0.65     0.11    0.10     19    10      1.00
+  cytosolic ribosome      55      0.89      3.14        61        0.49        3.58      38      0.34      2.15       47       0.55       2.54     0.68    0.46    116    85      0.00
+       mito ribosome      37      0.05      0.19        57        0.04        0.26      60      0.12      0.73       18       0.17       0.76     0.04    0.13     94    78      0.05
+      CCT chaperonin       6      0.83      2.94         1        1.00        7.27       5      0.00      0.00        5       0.40       1.83     0.86    0.20      7    10      0.02
+                eIF3       5      0.40      1.41         9        0.22        1.62       8      0.25      1.57        3       1.00       4.58     0.29    0.45     14    11      0.43
+        nuclear pore       7      0.71      2.52         2        0.00        0.00      13      0.00      0.00       10       0.20       0.92     0.56    0.09      9    23      0.01
+            Mediator      13      0.31      1.08        17        0.06        0.43       4      0.00      0.00        8       0.38       1.72     0.17    0.25     30    12      0.67
+spliceosome SF3/SNRP      13      0.77      2.71         4        0.50        3.64      10      0.20      1.26        5       0.20       0.92     0.71    0.20     17    15      0.01
+             exosome       4      1.00      3.53         9        0.22        1.62       3      0.00      0.00        6       0.50       2.29     0.46    0.33     13     9      0.67
+     MCM/replication      11      0.55      1.92         5        0.00        0.00       6      0.00      0.00        5       0.20       0.92     0.38    0.09     16    11      0.18
+     tRNA synthetase      16      0.44      1.54        25        0.08        0.58      18      0.28      1.75       13       0.23       1.06     0.22    0.26     41    31      0.78

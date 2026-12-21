@@ -1,6 +1,8 @@
 """Benchmark metrics for Song PS, Mixscale-style and the joint model.
 
-usage: python -I tools/bench_metrics.py <tag>   (reads out/bench/<tag>_*.tsv)
+usage: python -I tools/bench_metrics.py <line>
+Reads results/real/<line>_{mock,half0,half1}_{song.genes,mix,joint}.tsv and writes
+results/tables/<line>_mock_halves.tsv.
 (a) mock NTC groups: fraction with phenotype p < 0.05, fraction classified,
     DE genes per mock group
 (b) split halves: Spearman of the dose parameter, Cohen's kappa of classes
@@ -12,7 +14,8 @@ from scipy import stats
 
 tag = sys.argv[1]
 import os
-O = os.environ.get("BENCH", "out/bench")
+R = "results/real"
+PART = {"full": "mock", "h0": "half0", "h1": "half1"}
 
 
 def kappa(a, b):
@@ -26,14 +29,14 @@ def kappa(a, b):
 
 def load(m, part):
     if m == "song":
-        d = pd.read_csv(f"{O}/{tag}_song_{part}.genes.tsv", sep="\t")
+        d = pd.read_csv(f"{R}/{tag}_{PART[part]}_song.genes.tsv", sep="\t")
         d["cls"] = d["class"].fillna("NA")
         d["dose"] = np.log(d["ed50"].astype(float).clip(lower=1e-6))
         # naive separation z: ps_sep is in control-sd units per cell
         d["p"] = stats.norm.sf(d["ps_sep"] * np.sqrt(d["n_cells"]))
         d["nde"] = d["n_de"]
     else:
-        d = pd.read_csv(f"{O}/{tag}_{m}_{part}.tsv", sep="\t")
+        d = pd.read_csv(f"{R}/{tag}_{PART[part]}_{m}.tsv", sep="\t")
         d["cls"] = d["class"].fillna("NA")
         if m == "mix":
             d["dose"] = np.log(d["ed50"].astype(float).clip(lower=1e-6))
@@ -63,7 +66,7 @@ for m, lab in [("song", "Song PS two-step"), ("mix", "Mixscale-style two-step"),
         "real_indeterminate": int((real["cls"] == "indeterminate").sum()),
     }
     h0, h1 = load(m, "h0"), load(m, "h1")
-    j = h0.join(h1, lsuffix="0", rsuffix="1", how="inner")
+    j = h0.merge(h1, left_index=True, right_index=True, suffixes=("0", "1"), how="inner")
     j = j[~j.index.str.startswith("NULL_")]
     both = j[j["cls0"].isin(["buffered", "sensitive"]) & j["cls1"].isin(["buffered", "sensitive"])]
     r["half_both_classified"] = len(both)
@@ -81,4 +84,4 @@ for m, lab in [("song", "Song PS two-step"), ("mix", "Mixscale-style two-step"),
 res = pd.DataFrame(rows).set_index("method").T
 pd.set_option("display.width", 200)
 print(res.to_string())
-res.to_csv(f"{O}/{tag}_metrics.tsv", sep="\t")
+res.to_csv(f"results/tables/{tag}_mock_halves.tsv", sep="\t")

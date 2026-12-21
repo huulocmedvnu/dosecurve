@@ -1,0 +1,85 @@
+panel	row	cls	value	line	family	rel	share	n
+4a	K562 (463)  Song PS	buffered	0.2657					
+4a	K562 (463)  Mixscale	buffered	0.2333					
+4a	K562 (463)  Joint model	buffered	0.3175					
+4a	Jurkat (780)  Song PS	buffered	0.1756					
+4a	Jurkat (780)  Mixscale	buffered	0.1385					
+4a	Jurkat (780)  Joint model	buffered	0.1346					
+4a	RPE1 (669)  Song PS	buffered	0.1465					
+4a	RPE1 (669)  Mixscale	buffered	0.1315					
+4a	RPE1 (669)  Joint model	buffered	0.1599					
+4a	HepG2 (361)  Song PS	buffered	0.1911					
+4a	HepG2 (361)  Mixscale	buffered	0.1773					
+4a	HepG2 (361)  Joint model	buffered	0.205					
+4a	K562 (463)  Song PS	sensitive	0.1533					
+4a	K562 (463)  Mixscale	sensitive	0.1296					
+4a	K562 (463)  Joint model	sensitive	0.00216					
+4a	Jurkat (780)  Song PS	sensitive	0.109					
+4a	Jurkat (780)  Mixscale	sensitive	0.1167					
+4a	Jurkat (780)  Joint model	sensitive	0.01282					
+4a	RPE1 (669)  Song PS	sensitive	0.06577					
+4a	RPE1 (669)  Mixscale	sensitive	0.06129					
+4a	RPE1 (669)  Joint model	sensitive	0.007474					
+4a	HepG2 (361)  Song PS	sensitive	0.1219					
+4a	HepG2 (361)  Mixscale	sensitive	0.1191					
+4a	HepG2 (361)  Joint model	sensitive	0.00831					
+4a	K562 (463)  Song PS	not classified	0.581					
+4a	K562 (463)  Mixscale	not classified	0.6371					
+4a	K562 (463)  Joint model	not classified	0.6803					
+4a	Jurkat (780)  Song PS	not classified	0.7154					
+4a	Jurkat (780)  Mixscale	not classified	0.7449					
+4a	Jurkat (780)  Joint model	not classified	0.8526					
+4a	RPE1 (669)  Song PS	not classified	0.7877					
+4a	RPE1 (669)  Mixscale	not classified	0.8072					
+4a	RPE1 (669)  Joint model	not classified	0.8326					
+4a	HepG2 (361)  Song PS	not classified	0.687					
+4a	HepG2 (361)  Mixscale	not classified	0.7036					
+4a	HepG2 (361)  Joint model	not classified	0.7867					
+4b				K562	RNA Pol I/III	0.705	0.2	10
+4b				K562	mito ribosome	0.191	0.054	37
+4b				K562	MCM/replication	1.923	0.545	11
+4b				K562	Mediator	1.085	0.308	13
+4b				K562	nuclear pore	2.518	0.714	7
+4b				K562	tRNA synthetase	1.542	0.438	16
+4b				K562	exosome	3.526	1	4
+4b				K562	spliceosome SF3/SNRP	2.712	0.769	13
+4b				K562	eIF3	1.41	0.4	5
+4b				K562	RNA Pol II	1.959	0.556	9
+4b				K562	cytosolic ribosome	3.141	0.891	55
+4b				K562	proteasome	2.35	0.667	18
+4b				Jurkat	RNA Pol I/III	0	0	9
+4b				Jurkat	mito ribosome	0.255	0.035	57
+4b				Jurkat	MCM/replication	0	0	5
+4b				Jurkat	Mediator	0.428	0.059	17
+4b				Jurkat	nuclear pore	0	0	2
+4b				Jurkat	tRNA synthetase	0.582	0.08	25
+4b				Jurkat	exosome	1.616	0.222	9
+4b				Jurkat	spliceosome SF3/SNRP	3.636	0.5	4
+4b				Jurkat	eIF3	1.616	0.222	9
+4b				Jurkat	RNA Pol II	3.636	0.5	2
+4b				Jurkat	cytosolic ribosome	3.576	0.492	61
+4b				Jurkat	proteasome	2.078	0.286	7
+4b				RPE1	RNA Pol I/III	0	0	3
+4b				RPE1	mito ribosome	0.734	0.117	60
+4b				RPE1	MCM/replication	0	0	6
+4b				RPE1	Mediator	0	0	4
+4b				RPE1	nuclear pore	0	0	13
+4b				RPE1	tRNA synthetase	1.747	0.278	18
+4b				RPE1	exosome	0	0	3
+4b				RPE1	spliceosome SF3/SNRP	1.258	0.2	10
+4b				RPE1	eIF3	1.572	0.25	8
+4b				RPE1	RNA Pol II	1.572	0.25	4
+4b				RPE1	cytosolic ribosome	2.152	0.342	38
+4b				RPE1	proteasome	6.29	1	9
+4b				HepG2	RNA Pol I/III	0.655	0.143	7
+4b				HepG2	mito ribosome	0.764	0.167	18
+4b				HepG2	MCM/replication	0.917	0.2	5
+4b				HepG2	Mediator	1.719	0.375	8
+4b				HepG2	nuclear pore	0.917	0.2	10
+4b				HepG2	tRNA synthetase	1.058	0.231	13
+4b				HepG2	exosome	2.292	0.5	6
+4b				HepG2	spliceosome SF3/SNRP	0.917	0.2	5
+4b				HepG2	eIF3	4.585	1	3
+4b				HepG2	RNA Pol II	3.93	0.857	7
+4b				HepG2	cytosolic ribosome	2.536	0.553	47
+4b				HepG2	proteasome	2.674	0.583	12

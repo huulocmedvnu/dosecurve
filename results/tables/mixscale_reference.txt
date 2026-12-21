@@ -1,0 +1,15 @@
+genes 30, per-cell Spearman median 0.87 (range 0.51 to 0.95)
+this implementation  buffered  none  sensitive
+R package                                     
+buffered                   14     0          0
+none                        1     6          1
+sensitive                   2     1          5
+classified by both 21, same class 19
+cells per gene: median 230, rank of fewest cells: RPL26 13, STRAP 2
+          n      E_orig  E_ours  drop_orig  drop_ours       orig       ours    rho
+gene                                                                              
+ARPC4   220       0.701   0.713      0.300      0.142  sensitive       none  0.773
+PMPCB   553       1.551   0.498      0.115      0.259       none   buffered  0.856
+RPL26   209  579184.087   0.304      0.561      0.495  sensitive   buffered  0.549
+STRAP   106       0.572   0.201      0.354      0.209  sensitive   buffered  0.754
+SUPT5H  406       1.960   1.937      0.186      0.248       none  sensitive  0.769

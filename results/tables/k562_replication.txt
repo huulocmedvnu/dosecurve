@@ -1,0 +1,13 @@
+genes with a phenotype in both screens: 863
+
+all shared: n 863, EM gamma Spearman 0.27
+          n  kappa  buf_rep  buf_other  sen_rep  n_buf  n_sen  OR_buf
+em    863.0   0.34     0.61       0.23     0.12  222.0    8.0    5.26
+song  863.0   0.46     0.56       0.12     0.27  178.0  126.0    9.22
+mix   863.0   0.48     0.54       0.06     0.15  149.0   96.0   17.24
+
+safe in both: n 178, EM gamma Spearman 0.44
+          n  kappa  buf_rep  buf_other  sen_rep  n_buf  n_sen  OR_buf
+em    178.0   0.55     0.76       0.19      NaN   59.0    0.0   13.42
+song  178.0   0.59     0.70       0.12     0.19   46.0   26.0   16.57
+mix   178.0   0.54     0.63       0.11     0.04   41.0   24.0   14.10

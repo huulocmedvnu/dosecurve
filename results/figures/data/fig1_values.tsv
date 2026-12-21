@@ -1,0 +1,43 @@
+panel	line	method	value
+1b p05	K562	Song PS	1
+1b p05	K562	Mixscale	1
+1b p05	K562	Joint model	0.023
+1b p05	RPE1	Song PS	1
+1b p05	RPE1	Mixscale	1
+1b p05	RPE1	Joint model	0.043
+1b DE	K562	Song PS	265.5
+1b DE	K562	Mixscale	2
+1b DE	K562	Joint model	5
+1b DE	RPE1	Song PS	928.5
+1b DE	RPE1	Mixscale	7
+1b DE	RPE1	Joint model	20
+1b classified	K562	Song PS	0.024
+1b classified	K562	Mixscale	0.015
+1b classified	K562	Joint model	0
+1b classified	RPE1	Song PS	0.028
+1b classified	RPE1	Mixscale	0.032
+1b classified	RPE1	Joint model	0
+1c kappa	K562	Song PS	0.5742
+1c kappa	K562	Mixscale	0.6623
+1c kappa	K562	Joint model	0.6513
+1c kappa	RPE1	Song PS	0.5241
+1c kappa	RPE1	Mixscale	0.3933
+1c kappa	RPE1	Joint model	0.4999
+1c spearman	K562	Song PS	0.3361
+1c spearman	K562	Mixscale	0.479
+1c spearman	K562	Joint model	0.57
+1c spearman	RPE1	Song PS	0.04607
+1c spearman	RPE1	Mixscale	0.3702
+1c spearman	RPE1	Joint model	0.6161
+1c seconds	K562	Song PS	11.31
+1c seconds	K562	Mixscale	4.93
+1c seconds	K562	Joint model	588.8
+1c seconds	RPE1	Song PS	9.38
+1c seconds	RPE1	Mixscale	3.95
+1c seconds	RPE1	Joint model	336.2
+1c GB	K562	Song PS	0.7983
+1c GB	K562	Mixscale	0.6348
+1c GB	K562	Joint model	0.4321
+1c GB	RPE1	Song PS	1.063
+1c GB	RPE1	Mixscale	0.859
+1c GB	RPE1	Joint model	0.7722

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Arial" fill="#111111">
+  <rect width="900" height="330" fill="white"/>
+  <!-- column titles -->
+  <text x="225" y="26" font-size="15" font-weight="bold" text-anchor="middle">Two-step scoring (Song PS, Mixscale)</text>
+  <text x="675" y="26" font-size="15" font-weight="bold" text-anchor="middle">Joint model (dosecurve)</text>
+  <line x1="450" y1="12" x2="450" y2="322" stroke="#999999" stroke-width="1"/>
+
+  <!-- ===== left column ===== -->
+  <!-- step 1: cells -->
+  <g transform="translate(30,50)">
+    <text x="0" y="14" font-size="13" font-weight="bold">1</text>
+    <g fill="#636EFA" fill-opacity="0.85">
+      <circle cx="30" cy="20" r="8"/><circle cx="50" cy="14" r="8"/><circle cx="70" cy="22" r="8"/><circle cx="90" cy="15" r="8"/><circle cx="110" cy="21" r="8"/>
+      <circle cx="40" cy="38" r="8"/><circle cx="60" cy="40" r="8"/><circle cx="80" cy="37" r="8"/><circle cx="100" cy="40" r="8"/>
+    </g>
+    <text x="130" y="24" font-size="13">all cells with one sgRNA target</text>
+  </g>
+  <!-- step 2: DE genes on same cells -->
+  <g transform="translate(30,120)">
+    <text x="0" y="14" font-size="13" font-weight="bold">2</text>
+    <g fill="#EF553B">
+      <rect x="28" y="6" width="10" height="34"/><rect x="44" y="18" width="10" height="22"/><rect x="60" y="2" width="10" height="38"/><rect x="76" y="24" width="10" height="16"/><rect x="92" y="12" width="10" height="28"/>
+    </g>
+    <text x="130" y="18" font-size="13">DE genes selected on the</text>
+    <text x="130" y="35" font-size="13" fill="#EF553B">same cells that are scored</text>
+  </g>
+  <!-- step 3: score and bin -->
+  <g transform="translate(30,190)">
+    <text x="0" y="14" font-size="13" font-weight="bold">3</text>
+    <line x1="28" y1="40" x2="118" y2="40" stroke="#111111" stroke-width="1.5"/>
+    <g fill="#636EFA"><circle cx="34" cy="32" r="4"/><circle cx="46" cy="30" r="4"/><circle cx="60" cy="28" r="4"/><circle cx="75" cy="22" r="4"/><circle cx="90" cy="16" r="4"/><circle cx="104" cy="10" r="4"/><circle cx="112" cy="8" r="4"/></g>
+    <g stroke="#999999" stroke-width="1"><line x1="52" y1="4" x2="52" y2="40"/><line x1="82" y1="4" x2="82" y2="40"/></g>
+    <text x="130" y="18" font-size="13">per-cell score as response,</text>
+    <text x="130" y="35" font-size="13">cells binned by target expression</text>
+  </g>
+  <!-- step 4: curve fit -->
+  <g transform="translate(30,262)">
+    <text x="0" y="14" font-size="13" font-weight="bold">4</text>
+    <line x1="28" y1="44" x2="118" y2="44" stroke="#111111" stroke-width="1.5"/>
+    <line x1="28" y1="4" x2="28" y2="44" stroke="#111111" stroke-width="1.5"/>
+    <path d="M30 42 C 50 40, 60 12, 116 8" fill="none" stroke="#636EFA" stroke-width="2.5"/>
+    <g fill="#111111"><rect x="40" y="36" width="6" height="6"/><rect x="66" y="22" width="6" height="6"/><rect x="94" y="10" width="6" height="6"/></g>
+    <text x="130" y="18" font-size="13">curve fitted to bin means,</text>
+    <text x="130" y="35" font-size="13">class from curve shape</text>
+  </g>
+
+  <!-- ===== right column ===== -->
+  <!-- step 1: two folds -->
+  <g transform="translate(480,50)">
+    <text x="0" y="14" font-size="13" font-weight="bold">1</text>
+    <g fill="#00CC96" fill-opacity="0.85"><circle cx="30" cy="20" r="8"/><circle cx="50" cy="14" r="8"/><circle cx="40" cy="38" r="8"/><circle cx="60" cy="38" r="8"/></g>
+    <line x1="74" y1="6" x2="74" y2="46" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <g fill="#AB63FA" fill-opacity="0.85"><circle cx="88" cy="20" r="8"/><circle cx="108" cy="14" r="8"/><circle cx="98" cy="38" r="8"/><circle cx="118" cy="38" r="8"/></g>
+    <text x="134" y="24" font-size="13">cells split into folds A and B</text>
+  </g>
+  <!-- step 2: cross-fitted weights -->
+  <g transform="translate(480,120)">
+    <text x="0" y="14" font-size="13" font-weight="bold">2</text>
+    <g fill="#00CC96"><rect x="28" y="10" width="10" height="30"/><rect x="44" y="20" width="10" height="20"/></g>
+    <path d="M60 24 L 82 24" stroke="#111111" stroke-width="1.5"/><path d="M82 24 l -6 -4 v 8 z" fill="#111111"/>
+    <g fill="#AB63FA"><circle cx="98" cy="24" r="8"/><circle cx="116" cy="24" r="8"/></g>
+    <text x="134" y="18" font-size="13">gene weights from fold A score</text>
+    <text x="134" y="35" font-size="13" fill="#00A67A">fold B cells, and the reverse</text>
+  </g>
+  <!-- step 3: joint likelihood -->
+  <g transform="translate(480,190)">
+    <text x="0" y="14" font-size="13" font-weight="bold">3</text>
+    <g fill="#111111" font-size="13">
+      <text x="28" y="16">score u = m h + noise</text>
+      <text x="28" y="34">target UMI ~ NB(L (1 - k))</text>
+      <text x="28" y="52">h = k<tspan baseline-shift="super" font-size="11">γ</tspan>, Var(u | h) = v + τ² m² h²</text>
+    </g>
+  </g>
+  <!-- step 4: gamma profile and bootstrap -->
+  <g transform="translate(480,262)">
+    <text x="0" y="14" font-size="13" font-weight="bold">4</text>
+    <line x1="28" y1="44" x2="118" y2="44" stroke="#111111" stroke-width="1.5"/>
+    <path d="M30 40 Q 74 -6 116 34" fill="none" stroke="#00CC96" stroke-width="2.5"/>
+    <line x1="74" y1="6" x2="74" y2="44" stroke="#999999" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="134" y="18" font-size="13">likelihood profile over γ,</text>
+    <text x="134" y="35" font-size="13">p from a bootstrap at γ = 1</text>
+  </g>
+</svg>

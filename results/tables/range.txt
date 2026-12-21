@@ -1,0 +1,9 @@
+  line        group   n  buffered  seed_agree  half_agree  half_kappa  gw_buffered_n  gw_buffered_rep
+  k562     in range 344     0.378       0.997       0.834       0.720           54.0            0.741
+  k562 out of range 119     0.143       1.000       0.849       0.639            5.0            1.000
+jurkat     in range 592     0.157       0.993         NaN         NaN            NaN              NaN
+jurkat out of range 188     0.064       0.995         NaN         NaN            NaN              NaN
+  rpe1     in range 452     0.215       0.996       0.823       0.677            NaN              NaN
+  rpe1 out of range 217     0.046       1.000       0.770       0.565            NaN              NaN
+ hepg2     in range 279     0.233       1.000         NaN         NaN            NaN              NaN
+ hepg2 out of range  82     0.110       1.000         NaN         NaN            NaN              NaN

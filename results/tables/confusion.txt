@@ -1,0 +1,30 @@
+     set method     truth   n  buffered  indeterminate  sensitive  none
+     all  joint    linear 900     0.113          0.869      0.018   NaN
+     all  joint  buffered 887     0.223          0.773      0.003   NaN
+     all  joint sensitive 900     0.102          0.730      0.168   NaN
+     all   song    linear 900     0.042            NaN      0.304 0.653
+     all   song  buffered 887     0.098            NaN      0.253 0.649
+     all   song sensitive 900     0.040            NaN      0.273 0.687
+     all    mix    linear 900     0.036            NaN      0.261 0.703
+     all    mix  buffered 887     0.103            NaN      0.216 0.681
+     all    mix sensitive 900     0.047            NaN      0.232 0.721
+  regime  joint    linear 643     0.044          0.939      0.017   NaN
+  regime  joint  buffered 566     0.207          0.790      0.004   NaN
+  regime  joint sensitive 631     0.043          0.739      0.219   NaN
+  regime   song    linear 643     0.037            NaN      0.342 0.621
+  regime   song  buffered 566     0.111            NaN      0.265 0.624
+  regime   song sensitive 631     0.030            NaN      0.287 0.683
+  regime    mix    linear 643     0.030            NaN      0.299 0.672
+  regime    mix  buffered 566     0.125            NaN      0.233 0.641
+  regime    mix sensitive 631     0.036            NaN      0.255 0.708
+regime08  joint    linear 393     0.043          0.931      0.025   NaN
+regime08  joint  buffered 321     0.305          0.692      0.003   NaN
+regime08  joint sensitive 339     0.053          0.625      0.322   NaN
+regime08   song    linear 393     0.043            NaN      0.445 0.511
+regime08   song  buffered 321     0.140            NaN      0.380 0.480
+regime08   song sensitive 339     0.041            NaN      0.413 0.546
+regime08    mix    linear 393     0.025            NaN      0.405 0.570
+regime08    mix  buffered 321     0.156            NaN      0.340 0.505
+regime08    mix sensitive 339     0.050            NaN      0.366 0.584
+
+real regime n 463, sensitive 1 (0.002), 95% upper 0.010; simulated false sensitive 0.017, power 0.219; truly sensitive share <= 0.047

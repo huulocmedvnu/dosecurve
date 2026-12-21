@@ -2,7 +2,7 @@
 
 Canvas units: 10 per mm, 180 mm wide, so 8 pt is 28 units. Plotly colours,
 Arial, black text. Run: python3 tools/flowchart.py
-Writes out/figures/flowchart.svg, .png, .pdf.
+Writes results/figures/flowchart.svg, .png, .pdf.
 """
 import subprocess
 
@@ -127,7 +127,7 @@ lines(925, y + 305, ["Joint likelihood of target UMI (negative binomial)",
                      "linked by response = knockdown<tspan dy='-12' font-size='22'>γ</tspan><tspan dy='12'>, fitted by EM</tspan>"], 28, 36)
 # C
 text(880, y + 450, "C", 30, "bold", fill=GREEN)
-lines(925, y + 450, ["Bootstrap under γ = 1 (20 replicates)"], 28, 36)
+lines(925, y + 450, ["Bootstrap under γ = 1 (up to 200 replicates)"], 28, 36)
 curve(930, y + 490, 90, 70, "convex", PURPLE)
 text(1035, y + 535, "buffered, γ &gt; 1", 28)
 curve(1270, y + 490, 90, 70, "concave", ORANGE)
@@ -151,27 +151,27 @@ lines(230, y + 125, ["Simulated genes from control cells",
                      "variation and effect strength"], 28, 36)
 lines(70, y + 300, ["False labels rise when most cells are",
                     "fully knocked down and responses vary",
-                    "(up to 94%)"], 28, 36)
+                    "(up to 97%)"], 28, 36)
 arrow_right(690, 760, y + 230)
 box(770, y + 95, 470, 300, BLUE, "white")
 text(795, y + 140, "Classifier on 7 features", 28, "bold")
 lines(795, y + 176, [                     "dose spread, τ², mean knockdown,",
                      "target expression, cells,",
                      "effect size, DE genes",
-                     "", "AUC 0.92 to 0.95"], 28, 36)
+                     "", "AUC 0.91 to 0.95"], 28, 36)
 arrow_right(1250, 1310, y + 230)
 box(1320, y + 95, 430, 300, GREEN, "white")
 text(1345, y + 140, "Identifiable regime", 28, "bold")
-lines(1345, y + 140 + 36, ["47% to 70% of perturbations",
+lines(1345, y + 140 + 36, ["43% to 55% of perturbations",
                       "", "False labels",
-                      "joint model 7% to 10%",
-                      "two-step 23% to 35%"], 28, 36)
+                      "joint model 7% to 12%",
+                      "two-step 22% to 32%"], 28, 36)
 arrow_down(W / 2, y + 430, y + 480)
 
 # ---------------------------------------------------------------- stage 4
 y = 1720
 stage(y, 380, 4, "Labels in four cell lines, identifiable regime")
-for i, (b, sn, col) in enumerate([(0.29, 0.004, GREEN), (0.26, 0.15, RED)]):
+for i, (b, sn, col) in enumerate([(0.32, 0.002, GREEN), (0.27, 0.15, RED)]):
     x0 = 70
     yy = y + 115 + i * 60
     add(f"<rect x='{x0}' y='{yy}' width='240' height='40' fill='#D3D3D3'/>")
@@ -182,18 +182,18 @@ add(f"<rect x='460' y='{y + 120}' width='26' height='26' fill='{PURPLE}'/>")
 text(496, y + 142, "buffered", 26)
 add(f"<rect x='460' y='{y + 160}' width='26' height='26' fill='{ORANGE}'/>")
 text(496, y + 182, "sensitive", 26)
-lines(70, y + 270, ["Buffered 12% to 29%, sensitive ≤ 1%",
+lines(70, y + 270, ["Buffered 13% to 32%, sensitive ≤ 1.3%",
                     "Two-step: sensitive 6% to 15%"], 28, 36)
 add(f"<line x1='620' y1='{y + 95}' x2='620' y2='{y + 350}' stroke='{GREY}' stroke-width='2'/>")
 text(650, y + 125, "Target UMI test, K562", 28, "bold")
-lines(650, y + 125 + 36, ["graded knockdown in 68%",
+lines(650, y + 125 + 36, ["graded knockdown in 69%",
                      "of buffered genes"], 28, 36)
 add(f"<line x1='1040' y1='{y + 95}' x2='1040' y2='{y + 350}' stroke='{GREY}' stroke-width='2'/>")
 text(1070, y + 125, "Buffering relative to line baseline", 28, "bold")
-lines(1070, y + 165, ["cytosolic ribosome 2.4 to 3.7×",
-                      "RNA polymerase II 1.8 to 4.4×",
-                      "proteasome 1.2 to 6.3×",
-                      "mitochondrial ribosome 0.2 to 0.9×",
+lines(1070, y + 165, ["cytosolic ribosome 2.2 to 3.6×",
+                      "RNA polymerase II 1.6 to 3.9×",
+                      "proteasome 2.1 to 6.3×",
+                      "mitochondrial ribosome 0.2 to 0.8×",
                       "same in TP53 mutant and wild-type lines"], 28, 36)
 arrow_down(W / 2, y + 380, y + 430)
 
@@ -210,13 +210,13 @@ lines(220, y + 125 + 36, ["buffered shape across guides: 15 genes",
 add(f"<line x1='900' y1='{y + 95}' x2='900' y2='{y + 270}' stroke='{GREY}' stroke-width='2'/>")
 cells(940, y + 130, [BLUE], 3, 11, 24)
 cells(940, y + 205, [BLUE], 3, 11, 24)
-text(1070, y + 125, "K562 essential vs genome-wide (279 genes)", 28, "bold")
-lines(1070, y + 125 + 36, ["buffered labels reproduced 62% to 64%",
+text(1070, y + 125, "K562 essential vs genome-wide (178 genes)", 28, "bold")
+lines(1070, y + 125 + 36, ["buffered labels reproduced 63% to 76%",
                       "sensitive labels reproduced",
-                      "17% (Song score), 3% (Mixscale)"], 28, 36)
+                      "19% (Song score), 4% (Mixscale)"], 28, 36)
 
 svg = f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{H}' viewBox='0 0 {W} {H}'><rect width='{W}' height='{H}' fill='white'/>" + "".join(S) + "".join(ARR) + "</svg>"
-open("out/figures/flowchart.svg", "w").write(svg)
-subprocess.run(["rsvg-convert", "-z", "2", "-o", "out/figures/flowchart.png", "out/figures/flowchart.svg"], check=True)
-subprocess.run(["rsvg-convert", "-f", "pdf", "-o", "out/figures/flowchart.pdf", "out/figures/flowchart.svg"], check=True)
-print("out/figures/flowchart.svg/.png/.pdf")
+open("results/figures/flowchart.svg", "w").write(svg)
+subprocess.run(["rsvg-convert", "-z", "2", "-o", "results/figures/flowchart.png", "results/figures/flowchart.svg"], check=True)
+subprocess.run(["rsvg-convert", "-f", "pdf", "-o", "results/figures/flowchart.pdf", "results/figures/flowchart.svg"], check=True)
+print("results/figures/flowchart.svg/.png/.pdf")

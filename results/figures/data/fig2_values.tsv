@@ -1,0 +1,79 @@
+panel	tier	dose	tau	em_false	line	auc	identifiable_frac	n	gamma	method	call	mean	min	max	value
+2a	weak	spread	0	0.02703											
+2a	weak	moder	0	0.04667											
+2a	weak	high	0	0.03333											
+2a	weak	extreme	0	0.02667											
+2a	weak	spread	0.3	0.04138											
+2a	weak	moder	0.3	0.06667											
+2a	weak	high	0.3	0.1533											
+2a	weak	extreme	0.3	0.1											
+2a	weak	spread	0.6	0.2329											
+2a	weak	moder	0.6	0.56											
+2a	weak	high	0.6	0.74											
+2a	weak	extreme	0.6	0.7467											
+2a	medium	spread	0	0.04											
+2a	medium	moder	0	0.03333											
+2a	medium	high	0	0.05333											
+2a	medium	extreme	0	0.1667											
+2a	medium	spread	0.3	0.06											
+2a	medium	moder	0.3	0.1											
+2a	medium	high	0.3	0.5											
+2a	medium	extreme	0.3	0.4333											
+2a	medium	bimod0.2	0.3	0.3267											
+2a	medium	bimod0.4	0.3	0.2067											
+2a	medium	bimod0.6	0.3	0.04											
+2a	medium	spread	0.6	0.38											
+2a	medium	moder	0.6	0.7867											
+2a	medium	high	0.6	0.9333											
+2a	medium	extreme	0.6	0.9267											
+2a	strong	spread	0	0.03333											
+2a	strong	moder	0	0.05333											
+2a	strong	high	0	0.04											
+2a	strong	extreme	0	0.3											
+2a	strong	spread	0.3	0.08											
+2a	strong	moder	0.3	0.1733											
+2a	strong	high	0.3	0.5733											
+2a	strong	extreme	0.3	0.54											
+2a	strong	bimod0.2	0.3	0.5067											
+2a	strong	bimod0.4	0.3	0.32											
+2a	strong	bimod0.6	0.3	0.14											
+2a	strong	spread	0.6	0.5											
+2a	strong	moder	0.6	0.8667											
+2a	strong	high	0.6	0.9667											
+2a	strong	extreme	0.6	0.9667											
+2a	ultra	spread	0	0.04667											
+2a	ultra	moder	0	0.05333											
+2a	ultra	high	0	0.2267											
+2a	ultra	extreme	0	0.6267											
+2a	ultra	spread	0.3	0.07333											
+2a	ultra	moder	0.3	0.1267											
+2a	ultra	high	0.3	0.6533											
+2a	ultra	extreme	0.3	0.6867											
+2b ROC					K562	0.9458									
+2b ROC					RPE1	0.9083									
+2b identifiable					K562		0.4482	1033							
+2b identifiable					RPE1		0.5138	1302							
+2c									0.5	Song PS	sensitive	0.2915	0.2029	0.4628	
+2c									0.5	Song PS	buffered	0.02882	0	0.1074	
+2c									0.5	Mixscale	sensitive	0.2575	0.1682	0.4463	
+2c									0.5	Mixscale	buffered	0.03658	0	0.1322	
+2c									0.5	Joint model	sensitive	0.209	0.0648	0.3623	
+2c									0.5	Joint model	buffered	0.0432	0	0.1574	
+2c									1	Song PS	sensitive	0.3419	0.2301	0.4889	
+2c									1	Song PS	buffered	0.03718	0	0.0889	
+2c									1	Mixscale	sensitive	0.2953	0.1504	0.4741	
+2c									1	Mixscale	buffered	0.02934	0.007	0.0815	
+2c									1	Joint model	sensitive	0.01606	0	0.0444	
+2c									1	Joint model	buffered	0.03988	0	0.0965	
+2c									2	Song PS	sensitive	0.2459	0.0519	0.4242	
+2c									2	Song PS	buffered	0.1169	0.0522	0.1558	
+2c									2	Mixscale	sensitive	0.2123	0.026	0.4091	
+2c									2	Mixscale	buffered	0.1326	0.0597	0.1818	
+2c									2	Joint model	sensitive	0.00304	0	0.0152	
+2c									2	Joint model	buffered	0.208	0.1288	0.3333	
+2c identifiable by the map					K562					Song PS					0.3234
+2c identifiable by the map					K562					Mixscale					0.2868
+2c identifiable by the map					K562					Joint model					0.1187
+2c identifiable by the map					RPE1					Song PS					0.2271
+2c identifiable by the map					RPE1					Mixscale					0.2394
+2c identifiable by the map					RPE1					Joint model					0.07325

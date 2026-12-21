@@ -1,35 +1,41 @@
-"""Manuscript figures 1 to 4 (plotly, plotly_white, Arial, black text, no gridlines).
+"""Figures 1 to 5 (plotly, plotly_white, Arial, black text, no gridlines).
 
 usage: python -I tools/figures.py
-Inputs: out/bench_v4/*_metrics.tsv and *_full.log, out/simgrid_eff_v4/fpr.tsv,
-out/figures/data/*_test_pred.tsv and *_regime.tsv, out/gtest/summary.tsv,
-out/final/fig3_map.tsv, out/real/target_mix.tsv, out/rpe1/target_mix.tsv,
-out/final/crossline_*.tsv, out/figures/data/cells/d_*.tsv,
-out/figures/data/k562_target_mix_examples.tsv, out/figures/fig1a.svg.
-Writes out/figures/fig{1..4}.html, .pdf, .png and the plotted values as
-out/figures/data/fig*_values.tsv.
+Inputs: results/tables (mock and split-half metrics, power per setting, complexes, attenuated
+guides, replication), results/maps (simulation false rates, held-out predictions, regimes),
+results/bench (wall clock and peak memory), results/real (target-UMI test, per-cell data of
+the example genes, Jost classes) and figures/fig1a.svg (schematic).
+Writes results/figures/fig{1..5}.html, .pdf, .png and the plotted values as
+results/figures/data/fig*_values.tsv (source data).
 """
 import base64, os, re, subprocess
 import numpy as np, pandas as pd
 import plotly.graph_objects as go
+import plotly.io as pio
+from pypdf import PdfReader, PdfWriter, Transformation, PageObject
 from plotly.subplots import make_subplots
 from scipy.special import gammaln
 from scipy.stats import fisher_exact
 from sklearn.metrics import roc_curve, roc_auc_score
 
-O = "out/figures"
+O = "results/figures"
 D = f"{O}/data"
+T, M, RR = "results/tables", "results/maps", "results/real"
 INK = "#111111"
-MC = {"Song PS": "#636EFA", "Mixscale": "#EF553B", "Joint EM": "#00CC96"}
+MC = {"Song PS": "#636EFA", "Mixscale": "#EF553B", "Joint model": "#00CC96"}
 CC = {"buffered": "#AB63FA", "sensitive": "#E3732B", "not classified": "#D3D3D3"}
 LC = {"K562": "#1F9BB5", "RPE1": "#E0457B"}
 NL = ["buffered", "sensitive"]
 W = 900
+pio.kaleido.scope.mathjax = None
+MM = 72 / 25.4
+WIDTH_MM, MARGIN_MM = 178, 25  # double-column width and top/left margin of the journal
 
 
 def style(fig, h):
     fig.update_layout(template="plotly_white", width=W, height=h, font=dict(family="Arial", size=13, color=INK),
-                      margin=dict(l=70, r=20, t=50, b=60), legend=dict(font=dict(color=INK)))
+                      margin=dict(l=70, r=20, t=50, b=60), legend=dict(font=dict(color=INK)),
+                      uniformtext=dict(minsize=9, mode="show"))
     fig.update_xaxes(showgrid=False, zeroline=False, showline=True, linecolor=INK, ticks="outside", tickcolor=INK,
                      tickfont=dict(color=INK), title_font=dict(color=INK))
     fig.update_yaxes(showgrid=False, zeroline=False, showline=True, linecolor=INK, ticks="outside", tickcolor=INK,
@@ -49,6 +55,16 @@ def style(fig, h):
 def save(fig, name):
     fig.write_html(f"{O}/{name}.html", include_plotlyjs="cdn")
     fig.write_image(f"{O}/{name}.pdf")
+    # print size: scale to the double-column width, white margin at top and left
+    src = PdfReader(f"{O}/{name}.pdf").pages[0]
+    w, h = float(src.mediabox.width), float(src.mediabox.height)
+    f = WIDTH_MM * MM / w
+    m = MARGIN_MM * MM
+    page = PageObject.create_blank_page(width=w * f + m, height=h * f + m)
+    page.merge_transformed_page(src, Transformation().scale(f, f).translate(m, 0))
+    out = PdfWriter()
+    out.add_page(page)
+    out.write(f"{O}/{name}.pdf")
     fig.write_image(f"{O}/{name}.png", scale=3)
 
 
@@ -75,11 +91,11 @@ def peak(log):
 
 # ---------------------------------------------------------------- figure 1
 def fig1():
-    svg = f"{O}/fig1a.svg"
+    svg = "figures/fig1a.svg"
     png = f"{O}/fig1a.png"
     subprocess.run(["rsvg-convert", "-z", "3", "-o", png, svg], check=True)
     b64 = base64.b64encode(open(png, "rb").read()).decode()
-    bm = {l: pd.read_csv(f"out/bench_v4/{l}_metrics.tsv", sep="\t", index_col=0) for l in ["ess", "rpe1"]}
+    bm = {l: pd.read_csv(f"{T}/{l}_mock_halves.tsv", sep="\t", index_col=0) for l in ["k562", "rpe1"]}
     meth = list(MC)
     fig = make_subplots(rows=3, cols=12, row_heights=[0.36, 0.32, 0.32], vertical_spacing=0.1, horizontal_spacing=0.035,
                         specs=[[{"colspan": 12}] + [None] * 11,
@@ -93,7 +109,7 @@ def fig1():
     fig.update_xaxes(visible=False, row=1, col=1)
     fig.update_yaxes(visible=False, row=1, col=1)
     vals = []
-    LINES = [("ess", "K562"), ("rpe1", "RPE1")]
+    LINES = [("k562", "K562"), ("rpe1", "RPE1")]
 
     def bars(row, col, y_of, fmt, ttl, panel, yr=None):
         for li, (lab, sym) in enumerate(LINES):
@@ -111,8 +127,8 @@ def fig1():
     bars(2, 9, lambda l: [bm[l].loc["mock_classified"].iloc[i] for i in range(3)], "{:.3f}", "fraction of mock groups", "1b classified", [0, 0.04])
     bars(3, 1, lambda l: [bm[l].loc["half_kappa_3state"].iloc[i] for i in range(3)], "{:.2f}", "Cohen kappa, 3 classes", "1c kappa", [0, 1])
     bars(3, 4, lambda l: [bm[l].loc["half_spearman_dose"].iloc[i] for i in range(3)], "{:.2f}", "Spearman, dose parameter", "1c spearman", [0, 1])
-    bars(3, 7, lambda l: [peak(f"out/bench_v4/{l}_{m}_full.log")[0] for m in ["song", "mix", "joint"]], "{:.0f}", "seconds", "1c seconds", [0, 150])
-    bars(3, 10, lambda l: [peak(f"out/bench_v4/{l}_{m}_full.log")[1] for m in ["song", "mix", "joint"]], "{:.2f}", "GB", "1c GB", [0, 1.3])
+    bars(3, 7, lambda l: [peak(f"results/bench/{l}_{m}.log")[0] for m in ["song", "mix", "joint"]], "{:.0f}", "seconds", "1c seconds", [0, 1000])
+    bars(3, 10, lambda l: [peak(f"results/bench/{l}_{m}.log")[1] for m in ["song", "mix", "joint"]], "{:.2f}", "GB", "1c GB", [0, 1.3])
     # legend for the two lines (texture)
     for sym, pat in [("K562", ""), ("RPE1", "/")]:
         fig.add_trace(go.Bar(x=[None], y=[None], name=sym, marker_color="#888888", marker_pattern_shape=pat, showlegend=True), row=2, col=1)
@@ -130,14 +146,14 @@ DLAB = {"spread": "Beta(2,2)", "moder": "Beta(4,1.5)", "high": "Beta(15,1.5)", "
 
 
 def fig2():
-    f = pd.read_csv("out/simgrid_eff_v4/fpr.tsv", sep="\t")
-    f = f[f.seed == 2]
+    f = pd.read_csv(f"{M}/k562_fpr.tsv", sep="\t")
+    f = f[f.seed.astype(str) == "2"]
     tiers = ["weak", "medium", "strong", "ultra"]
     fig = make_subplots(rows=3, cols=4, vertical_spacing=0.13, horizontal_spacing=0.035,
                         specs=[[{}, {}, {}, {}], [{"colspan": 2}, None, {"colspan": 2}, None], [{}, {}, {}, {}]],
                         subplot_titles=[f"a  {t} effect" if i == 0 else f"{t} effect" for i, t in enumerate(tiers)] +
-                                       ["b  Map on held-out simulations (ROC)", "b  Real perturbations, P(safe)"] +
-                                       ["c  True gamma 0.5", "true gamma 1", "true gamma 2", "c  Mapped safe, false nonlinear"])
+                                       ["b  Map on held-out simulations (ROC)", "b  Real perturbations, P(identifiable)"] +
+                                       ["c  true γ = 0.5", "true γ = 1", "true γ = 2", "c  Identifiable by the map, false nonlinear"])
     vals = []
     cols_all = DOSES + ["bimod0.2", "bimod0.4", "bimod0.6"]
     for ci, t in enumerate(tiers, start=1):
@@ -154,23 +170,23 @@ def fig2():
                     vals.append(dict(panel="2a", tier=t, dose=d, tau=tau, em_false=v.iloc[0]))
             z.append(row)
             txt.append(tr)
-        fig.add_trace(go.Heatmap(z=z, x=[DLAB[d] for d in cols_t], y=["tau 0", "tau 0.3", "tau 0.6"], zmin=0, zmax=1,
+        fig.add_trace(go.Heatmap(z=z, x=[DLAB[d] for d in cols_t], y=["τ = 0", "τ = 0.3", "τ = 0.6"], zmin=0, zmax=1,
                                  colorscale="Blues", showscale=ci == 4, xgap=2, ygap=2,
-                                 colorbar=dict(title=dict(text="EM false<br>nonlinear", side="top", font=dict(size=11)), len=0.28, y=0.85, x=1.0, xanchor="left", thickness=10),
+                                 colorbar=dict(title=dict(text="false<br>nonlinear", side="top", font=dict(size=11)), len=0.28, y=0.85, x=1.0, xanchor="left", thickness=10),
                                  hovertemplate="%{x}, %{y}: %{z:.2f}<extra></extra>"), row=1, col=ci)
         # cell values as a text layer: white on dark cells (value >= 0.40)
         tx, ty, tt, tc = [], [], [], []
-        for yi, yl in enumerate(["tau 0", "tau 0.3", "tau 0.6"]):
+        for yi, yl in enumerate(["τ = 0", "τ = 0.3", "τ = 0.6"]):
             for xi, d in enumerate(cols_t):
                 if z[yi][xi] is not None:
                     tx.append(DLAB[d]); ty.append(yl); tt.append(txt[yi][xi]); tc.append("white" if z[yi][xi] >= 0.40 else INK)
-        fig.add_trace(go.Scatter(x=tx, y=ty, mode="text", text=tt, textfont=dict(size=8, color=tc), showlegend=False, hoverinfo="skip"), row=1, col=ci)
+        fig.add_trace(go.Scatter(x=tx, y=ty, mode="text", text=tt, textfont=dict(size=10, color=tc), showlegend=False, hoverinfo="skip"), row=1, col=ci)
         fig.update_xaxes(tickangle=60, tickfont=dict(size=10), showline=False, ticks="", row=1, col=ci)
         fig.update_yaxes(showline=False, ticks="", showticklabels=ci == 1, autorange="reversed", row=1, col=ci)
     heat_axes = ["xaxis", "xaxis2", "xaxis3", "xaxis4", "yaxis", "yaxis2", "yaxis3", "yaxis4"]
     # ROC
     for lab in ["k562", "rpe1"]:
-        p = pd.read_csv(f"{D}/{lab}_test_pred.tsv", sep="\t")
+        p = pd.read_csv(f"{M}/{lab}_testpred.tsv", sep="\t")
         fpr, tpr, _ = roc_curve(p.safe, p.p)
         auc = roc_auc_score(p.safe, p.p)
         nm = lab.upper()
@@ -180,21 +196,22 @@ def fig2():
     fig.update_xaxes(title_text="false positive rate", range=[0, 1], row=2, col=1)
     fig.update_yaxes(title_text="true positive rate", range=[0, 1.02], row=2, col=1)
     for lab in ["k562", "rpe1"]:
-        r = pd.read_csv(f"{D}/{lab}_regime.tsv", sep="\t", index_col=0)
+        r = pd.read_csv(f"{M}/{lab}_regime.tsv", sep="\t", index_col=0)
         h, e = np.histogram(r.p_safe, bins=np.linspace(0, 1, 21))
         nm = lab.upper()
         fig.add_trace(go.Scatter(x=np.repeat(e, 2)[1:-1], y=np.repeat(h / h.sum(), 2), mode="lines", line=dict(color=LC[nm], width=2),
                                  showlegend=False, hovertemplate=f"{nm}: %{{y:.3f}}<extra></extra>"), row=2, col=3)
-        vals.append(dict(panel="2b safe", line=nm, safe_frac=(r.p_safe >= 0.5).mean(), n=len(r)))
+        vals.append(dict(panel="2b identifiable", line=nm, identifiable_frac=(r.p_safe >= 0.5).mean(), n=len(r)))
         fig.add_annotation(x=0.06, y=(0.32 if nm == "K562" else 0.28), xref="x6", yref="y6",
-                           text=f"{nm}: {(r.p_safe >= 0.5).mean():.0%} safe (n {len(r)})", showarrow=False,
+                           text=f"{nm}: {(r.p_safe >= 0.5).mean():.0%} identifiable (n {len(r)})", showarrow=False,
                            xanchor="left", font=dict(color=INK, size=11))
     fig.add_vline(x=0.5, line=dict(color="#999999", width=1, dash="dot"), row=2, col=3)
-    fig.update_xaxes(title_text="P(safe)", range=[0, 1], row=2, col=3)
+    fig.update_xaxes(title_text="P(identifiable)", range=[0, 1], row=2, col=3)
     fig.update_yaxes(title_text="fraction of groups", row=2, col=3)
-    # gamma panels from out/gtest
-    g = pd.read_csv("out/gtest/summary.tsv", sep="\t")
-    keym = {"Song PS": "song", "Mixscale": "mix", "Joint EM": "v4"}
+    # known-curvature settings (medium tier, six knockdown and heterogeneity settings per gamma)
+    g = pd.read_csv(f"{T}/k562_power.tsv", sep="\t")
+    g = g[g.n >= 30]  # settings with too few groups in the regime give unstable rates
+    keym = {"Song PS": "song", "Mixscale": "mix", "Joint model": "joint"}
     for ci, gm in enumerate([0.5, 1.0, 2.0], start=1):
         x = g[np.isclose(g.gamma, gm)]
         for k, (lab, mk) in enumerate(keym.items()):
@@ -208,13 +225,14 @@ def fig2():
                 vals.append(dict(panel="2c", gamma=gm, method=lab, call=nm, mean=v.mean(), min=v.min(), max=v.max()))
         fig.update_xaxes(tickvals=[0, 1], ticktext=["sensitive", "buffered"], range=[-0.5, 1.5], row=3, col=ci)
         fig.update_yaxes(range=[0, 0.55], title_text="fraction of groups" if ci == 1 else None, row=3, col=ci)
-    m = pd.read_csv("out/final/fig3_map.tsv", sep="\t", index_col=0)
-    for li, (cname, nm) in enumerate([(m.columns[0], "K562"), (m.columns[1], "RPE1")]):
-        y = [m.loc["song_fpr_0.5", cname], m.loc["mix_fpr_0.5", cname], m.loc["em_fpr_0.5", cname]]
+    for li, nm in enumerate(["K562", "RPE1"]):
+        p = pd.read_csv(f"{M}/{nm.lower()}_testpred.tsv", sep="\t")
+        k = p[p.p >= 0.5]
+        y = [k.song.isin(NL).mean(), k.mix.isin(NL).mean(), k["false"].mean()]
         fig.add_trace(go.Bar(x=list(MC), y=y, marker_color=list(MC.values()), offsetgroup=li, marker_pattern_shape="" if li == 0 else "/",
                              showlegend=False, text=[f"{v:.2f}" for v in y], textposition="outside", textfont=dict(size=10, color=INK),
                              hovertemplate=f"{nm} grid %{{x}}: %{{y:.3f}}<extra></extra>"), row=3, col=4)
-        vals += [dict(panel="2c mapped safe", line=nm, method=k, value=v) for k, v in zip(MC, y)]
+        vals += [dict(panel="2c identifiable by the map", line=nm, method=k, value=v) for k, v in zip(MC, y)]
     fig.update_xaxes(tickangle=45, tickfont=dict(size=10), row=3, col=4)
     fig.update_yaxes(range=[0, 0.45], row=3, col=4)
     for nm, pat in [("K562 grid", ""), ("RPE1 grid", "/")]:
@@ -267,31 +285,31 @@ def binned(d, tm, bins):
     for gm in (1, 4):
         xg = w @ K ** gm
         mm = (xg @ u) / (xg @ xg)
-        res[f"gamma {gm}"] = [mm * xg[bins == b].mean() for b in np.unique(bins)]
+        res[f"γ = {gm}"] = [mm * xg[bins == b].mean() for b in np.unique(bins)]
     return res
 
 
 def fig3():
-    r = pd.read_csv(f"{D}/k562_regime.tsv", sep="\t", index_col=0)
-    t = pd.read_csv("out/real/target_mix.tsv", sep="\t").set_index("group")
+    r = pd.read_csv(f"{M}/k562_regime.tsv", sep="\t", index_col=0)
+    t = pd.read_csv(f"{RR}/k562_target_mix.tsv", sep="\t").set_index("group")
     r = r.join(t[["tmean", "llr"]])
     s = r[r.p_safe >= 0.5].copy()
-    ex = pd.read_csv(f"{D}/k562_target_mix_examples.tsv", sep="\t").set_index("group")
+    ex = pd.read_csv(f"{RR}/k562_target_mix_examples.tsv", sep="\t").set_index("group")
     genes = ["PSMC4", "POLR2B", "RPS19"]
     fig = make_subplots(rows=3, cols=3, vertical_spacing=0.13, horizontal_spacing=0.09,
                         specs=[[{"colspan": 2}, None, {}], [{}, {}, {}], [{}, {}, {}]],
-                        subplot_titles=["a  K562 safe regime, class by method", "b  EM buffered by phenotype strength"] +
+                        subplot_titles=["a  K562 identifiable regime, class by method", "b  Buffered by phenotype strength"] +
                                        [f"c  {genes[0]}, target UMI per cell", f"{genes[1]}, target UMI per cell", f"{genes[2]}, target UMI per cell"] +
                                        [f"c  {genes[0]}, response by target bin", f"{genes[1]}, response by target bin", f"{genes[2]}, response by target bin"])
     vals = []
-    meth = {"Song PS": "song", "Mixscale": "mix", "Joint EM": "em"}
+    meth = {"Song PS": "song", "Mixscale": "mix", "Joint model": "em"}
     for c in ["buffered", "sensitive", "not classified"]:
         y = [(cls(s[k]) == c).mean() for k in meth.values()]
         fig.add_trace(go.Bar(y=list(meth), x=y, orientation="h", name=c, marker_color=CC[c], marker_line=dict(color="white", width=2),
                              text=[f"{v:.0%}" for v in y], textposition="inside", insidetextanchor="middle", textfont=dict(color=INK, size=11),
                              hovertemplate=f"%{{y}}, {c}: %{{x:.3f}}<extra></extra>"), row=1, col=1)
         vals += [dict(panel="3a", method=m, cls=c, value=v, n=len(s)) for m, v in zip(meth, y)]
-    fig.update_xaxes(title_text=f"fraction of safe-regime groups (n {len(s)})", range=[0, 1], row=1, col=1)
+    fig.update_xaxes(title_text=f"fraction of groups in the identifiable regime (n {len(s)})", range=[0, 1], row=1, col=1)
     fig.update_yaxes(autorange="reversed", row=1, col=1)
     s["Tq"] = pd.qcut(s["T"], 3, labels=["low", "middle", "high"])
     for q, x in s.groupby("Tq", observed=True):
@@ -302,13 +320,13 @@ def fig3():
                                  showlegend=False, hovertemplate=f"T tertile {q} (median {x['T'].median():.1f}): %{{y:.2f}}, n {n}<extra></extra>"), row=1, col=3)
         vals.append(dict(panel="3b", tertile=q, T_median=x["T"].median(), buffered=k / n, lo=lo, hi=hi, n=n))
     fig.update_xaxes(title_text="phenotype T tertile", row=1, col=3)
-    fig.update_yaxes(title_text="EM buffered", range=[0, 0.75], row=1, col=3)
+    fig.update_yaxes(title_text="buffered (joint model)", range=[0, 0.75], row=1, col=3)
     b = s[(s.em == "buffered") & (s.tmean >= 0.5)]
     o = s[(s.em != "buffered") & (s.tmean >= 0.5)]
-    vals.append(dict(panel="3b target test", group="EM buffered", graded=(2 * b.llr > 3.84).mean(), n=len(b)))
-    vals.append(dict(panel="3b target test", group="other safe", graded=(2 * o.llr > 3.84).mean(), n=len(o)))
+    vals.append(dict(panel="3b target test", group="joint model buffered", graded=(2 * b.llr > 3.84).mean(), n=len(b)))
+    vals.append(dict(panel="3b target test", group="other identifiable", graded=(2 * o.llr > 3.84).mean(), n=len(o)))
     for ci, gname in enumerate(genes, start=1):
-        d = pd.read_csv(f"{D}/cells/d_{gname}.tsv", sep="\t")
+        d = pd.read_csv(f"{RR}/k562_cells/d_{gname}.tsv", sep="\t")
         row = ex.loc[gname]
         L = d.L.values
         tm = row.mu * L.mean()
@@ -336,7 +354,7 @@ def fig3():
             q = np.quantile(rel, [0.2, 0.4, 0.6, 0.8])
             bins = np.digitize(rel, q)
             blab = ["q1", "q2", "q3", "q4", "q5"]
-        fig.add_annotation(text=f"knockdown mean {row.beta_mean:.2f}, escapers {row.pi_graded:.2f}, LLR {row.llr:.1f}", x=0.98, y=0.98,
+        fig.add_annotation(text=f"knockdown mean {row.beta_mean:.2f}<br>no-knockdown fraction {row.pi_graded:.2f}<br>LLR {row.llr:.1f}", x=0.98, y=0.98, align="right",
                            xref=f"x{2 + ci} domain", yref=f"y{2 + ci} domain", showarrow=False,
                            xanchor="right", yanchor="top", font=dict(size=10, color=INK))
         fig.update_yaxes(title_text="fraction of cells" if ci == 1 else None, row=2, col=ci)
@@ -346,11 +364,11 @@ def fig3():
         fig.add_trace(go.Scatter(x=blab, y=y, mode="markers", marker=dict(symbol="diamond", size=10, color=INK),
                                  error_y=dict(type="data", array=np.array(res["se"]) / top, color=INK, thickness=1.2, width=3),
                                  name="observed", showlegend=ci == 1, legendgroup="obs"), row=3, col=ci)
-        for nm, colr, dash in [("gamma 1", "#555555", "dot"), ("gamma 4", CC["buffered"], "solid")]:
+        for nm, colr, dash in [("γ = 1", "#555555", "dot"), ("γ = 4", CC["buffered"], "solid")]:
             fig.add_trace(go.Scatter(x=blab, y=np.array(res[nm]) / top, mode="lines", line=dict(color=colr, width=2, dash=dash),
                                      name=f"prediction, {nm}", showlegend=ci == 1, legendgroup=nm), row=3, col=ci)
         vals += [dict(panel="3c response", gene=gname, bin=bl, observed=o_, se=se_, g1=a1, g4=a4) for bl, o_, se_, a1, a4 in
-                 zip(blab, res["observed"], res["se"], res["gamma 1"], res["gamma 4"])]
+                 zip(blab, res["observed"], res["se"], res["γ = 1"], res["γ = 4"])]
         fig.update_xaxes(title_text="target UMI bin" if tm < 5 else "target quintile (low to high)", row=3, col=ci)
         fig.update_yaxes(title_text="response, relative to lowest bin" if ci == 1 else None, row=3, col=ci)
     fig.update_layout(barmode="stack", legend=dict(orientation="h", x=0, y=-0.12))
@@ -365,15 +383,12 @@ TP = {"K562": "mutant", "Jurkat": "mutant", "RPE1": "wild type", "HepG2": "wild 
 
 
 def fig4():
-    R = {"K562": pd.read_csv(f"{D}/k562_regime.tsv", sep="\t", index_col=0),
-         "Jurkat": pd.read_csv("out/jurkat/regime_native.tsv", sep="\t", index_col=0),
-         "RPE1": pd.read_csv(f"{D}/rpe1_regime.tsv", sep="\t", index_col=0),
-         "HepG2": pd.read_csv("out/hepg2/regime_native.tsv", sep="\t", index_col=0)}
-    C = pd.read_csv("out/final/lines4_complex.tsv", sep="\t").set_index("family")
+    R = {nm: pd.read_csv(f"{M}/{nm.lower()}_regime.tsv", sep="\t", index_col=0) for nm in ["K562", "Jurkat", "RPE1", "HepG2"]}
+    C = pd.read_csv(f"{T}/lines4_complex.tsv", sep="\t").set_index("family")
     fig = make_subplots(rows=1, cols=2, column_widths=[0.5, 0.5], horizontal_spacing=0.22,
-                        subplot_titles=["a  Safe regime, class by method", "b  EM buffered share relative to the line"])
+                        subplot_titles=["a  Identifiable regime, class by method", "b  Joint model buffered share relative to the line"])
     vals = []
-    meth = {"Song PS": "song", "Mixscale": "mix", "Joint EM": "em"}
+    meth = {"Song PS": "song", "Mixscale": "mix", "Joint model": "em"}
     ylab = [f"{nm} ({(R[nm].p_safe >= 0.5).sum()})  {m}" for nm in R for m in meth]
     base = np.zeros(len(ylab))
     for c in ["buffered", "sensitive", "not classified"]:
@@ -387,18 +402,21 @@ def fig4():
         base += np.array(x)
         vals += [dict(panel="4a", row=yl, cls=c, value=v) for yl, v in zip(ylab, x)]
     fig.update_yaxes(autorange="reversed", tickfont=dict(size=11), row=1, col=1)
-    fig.update_xaxes(title_text="fraction of safe-regime groups", range=[0, 1], row=1, col=1)
+    fig.update_xaxes(title_text="fraction of groups in the identifiable regime", range=[0, 1], row=1, col=1)
     fam = C[C[[f"{l}_n" for l in R]].min(axis=1) >= 2].copy()
     fam["mean_rel"] = fam[[f"{l}_rel" for l in R]].mean(axis=1)
     fam = fam.sort_values("mean_rel")
+    off = dict(zip(R, np.linspace(-0.24, 0.24, len(R))))  # small vertical offset so that equal values stay visible
+    ypos = np.arange(len(fam))
     for nm in R:
-        fig.add_trace(go.Scatter(x=fam[f"{nm}_rel"], y=fam.index, mode="markers",
+        fig.add_trace(go.Scatter(x=fam[f"{nm}_rel"], y=ypos + off[nm], text=fam.index, mode="markers",
                                  marker=dict(symbol="diamond" if TP[nm] == "mutant" else "circle", size=10, color=LC4[nm], line=dict(color="white", width=1)),
                                  name=f"{nm} (TP53 {TP[nm]})", customdata=np.c_[fam[f"{nm}_n"], fam[f"{nm}_buf"]],
-                                 hovertemplate=f"{nm} %{{y}}: %{{x:.2f}} (share %{{customdata[1]:.2f}}, n %{{customdata[0]:.0f}})<extra></extra>"), row=1, col=2)
+                                 hovertemplate=f"{nm} %{{text}}: %{{x:.2f}} (share %{{customdata[1]:.2f}}, n %{{customdata[0]:.0f}})<extra></extra>"), row=1, col=2)
         vals += [dict(panel="4b", line=nm, family=f, rel=r[f"{nm}_rel"], share=r[f"{nm}_buf"], n=r[f"{nm}_n"]) for f, r in fam.iterrows()]
     fig.add_vline(x=1, line=dict(color="#999999", width=1, dash="dot"), row=1, col=2)
     fig.update_xaxes(title_text="complex buffered share / line buffered share", row=1, col=2)
+    fig.update_yaxes(tickvals=ypos, ticktext=list(fam.index), range=[-0.6, len(fam) - 0.4], row=1, col=2)
     fig.update_layout(barmode="overlay", legend=dict(orientation="h", x=0, y=-0.14, traceorder="normal"))
     style(fig, 620)
     fig.update_layout(margin=dict(b=110))
@@ -406,20 +424,13 @@ def fig4():
     pd.DataFrame(vals).to_csv(f"{D}/fig4_values.tsv", sep="\t", index=False, float_format="%.4g")
 
 
-if __name__ == "__main__":
-    os.makedirs(D, exist_ok=True)
-    for f in (fig2, fig3, fig4, fig1):
-        f()
-        print("done", f.__name__)
-
-
 # ---------------------------------------------------------------- figure 5
 def fig5():
-    gu = pd.read_csv("out/jost/guides.tsv", sep="\t")
-    gg = pd.read_csv("out/jost/gene_gamma.tsv", sep="\t").set_index("gene")
-    so = pd.read_csv("out/jost/jost_song.genes.tsv", sep="\t").set_index("gene")["class"]
-    mi = pd.read_csv("out/jost/jost_mix.tsv", sep="\t").set_index("gene")["class"]
-    rep = pd.read_csv("out/gwps/replication.tsv", sep="\t", index_col=0)
+    gu = pd.read_csv(f"{T}/jost_guides.tsv", sep="\t")
+    gg = pd.read_csv(f"{T}/jost_gene_gamma.tsv", sep="\t").set_index("gene")
+    so = pd.read_csv(f"{RR}/jost_song.genes.tsv", sep="\t").set_index("gene")["class"]
+    mi = pd.read_csv(f"{RR}/jost_mix.tsv", sep="\t").set_index("gene")["class"]
+    rep = pd.read_csv(f"{T}/k562_replication.tsv", sep="\t", index_col=0)
     show = ["RPL9", "POLR2H", "HSPA9", "GATA1"]
     fig = make_subplots(rows=2, cols=4, vertical_spacing=0.2, horizontal_spacing=0.1,
                         specs=[[{}, {}, {}, {}], [{"colspan": 2}, None, {"colspan": 2}, None]],
@@ -434,19 +445,19 @@ def fig5():
                                  name="guide mean", hovertemplate="%{text}: k %{x:.2f}, r %{y:.2f}<extra></extra>", text=x.guide), row=1, col=ci)
         gh = gg.loc[g, "gamma_guide"]
         w = 1 / np.maximum(x.se.values, 1e-3) ** 2
-        for gm, nm, col, dash in [(1.0, "gamma 1", "#555555", "dot"), (gh, "fitted gamma", CC["buffered"], "solid")]:
+        for gm, nm, col, dash in [(1.0, "γ = 1", "#555555", "dot"), (gh, "fitted γ", CC["buffered"], "solid")]:
             xg = x.k.clip(0, 1).values ** gm
             A = (w * xg * x.r.values).sum() / (w * xg * xg).sum()
             kx = kk[kk <= x.k.max() + 0.05]
             fig.add_trace(go.Scatter(x=kx, y=A * kx ** gm, mode="lines", line=dict(color=col, width=2, dash=dash), name=nm,
                                      showlegend=ci == 1, legendgroup=nm), row=1, col=ci)
-        fig.add_annotation(text=f"gamma {gh:.2f} ({gg.loc[g, 'lo']:.2f} to {gg.loc[g, 'hi']:.2f})", x=0.02, y=0.98,
-                           xref=("x domain" if ci == 1 else f"x{ci} domain"), yref=("y domain" if ci == 1 else f"y{ci} domain"), showarrow=False, xanchor="left", yanchor="top", font=dict(size=10, color=INK))
+        fig.add_annotation(text=f"γ = {gh:.2f}<br>({gg.loc[g, 'lo']:.2f} to {gg.loc[g, 'hi']:.2f})", x=0.98, y=0.03, align="right",
+                           xref=("x domain" if ci == 1 else f"x{ci} domain"), yref=("y domain" if ci == 1 else f"y{ci} domain"), showarrow=False, xanchor="right", yanchor="bottom", font=dict(size=10, color=INK))
         fig.update_xaxes(title_text="guide knockdown", range=[0, 1], row=1, col=ci)
-        fig.update_yaxes(title_text="response" if ci == 1 else None, row=1, col=ci)
+        fig.update_yaxes(title_text="response" if ci == 1 else None, range=[-0.05, 1.3], row=1, col=ci)
         vals += [dict(panel="5a", gene=g, guide=r.guide, k=r.k, r=r.r, se=r.se) for r in x.itertuples()]
     buf = gg[gg.class_guide == "buffered"].index
-    meth = {"Song PS": so, "Mixscale": mi, "Joint EM": gg.em_class}
+    meth = {"Song PS": so, "Mixscale": mi, "Joint model": gg.em_class}
     base = np.zeros(3)
     for c in ["buffered", "sensitive", "not classified"]:
         y = [(cls(meth[m].reindex(buf).fillna("NA")) == c).sum() for m in meth]
@@ -457,7 +468,7 @@ def fig5():
         vals += [dict(panel="5b", method=m, cls=c, n=v) for m, v in zip(meth, y)]
     fig.update_yaxes(autorange="reversed", row=2, col=1)
     fig.update_xaxes(title_text="genes", range=[0, 15], row=2, col=1)
-    lab = {"song": "Song PS", "mix": "Mixscale", "em": "Joint EM"}
+    lab = {"song": "Song PS", "mix": "Mixscale", "em": "Joint model"}
     for j, (col, nm) in enumerate([("buf_rep", "buffered"), ("sen_rep", "sensitive")]):
         y = [rep.loc[k, col] for k in lab]
         n = [int(rep.loc[k, "n_buf" if nm == "buffered" else "n_sen"]) for k in lab]
@@ -473,3 +484,10 @@ def fig5():
     style(fig, 800)
     save(fig, "fig5")
     pd.DataFrame(vals).to_csv(f"{D}/fig5_values.tsv", sep="\t", index=False, float_format="%.4g")
+
+
+if __name__ == "__main__":
+    os.makedirs(D, exist_ok=True)
+    for f in (fig1, fig2, fig3, fig4, fig5):
+        f()
+        print("done", f.__name__)

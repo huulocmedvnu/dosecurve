@@ -1,0 +1,31 @@
+K562: phenotype groups 1033, safe 463 (0.45), P >= 0.8 0.28
+  song  safe: buffered 0.27 sensitive 0.15 | all: buffered 0.23 sensitive 0.15
+  mix   safe: buffered 0.23 sensitive 0.13 | all: buffered 0.19 sensitive 0.11
+  em    safe: buffered 0.32 sensitive 0.00 | all: buffered 0.28 sensitive 0.01
+  EM buffered in safe with graded target knockdown: 0.69 (n 126)
+RPE1: phenotype groups 1302, safe 669 (0.51), P >= 0.8 0.31
+  song  safe: buffered 0.15 sensitive 0.07 | all: buffered 0.15 sensitive 0.07
+  mix   safe: buffered 0.13 sensitive 0.06 | all: buffered 0.14 sensitive 0.06
+  em    safe: buffered 0.16 sensitive 0.01 | all: buffered 0.16 sensitive 0.01
+  EM buffered in safe with graded target knockdown: 0.40 (n 84)
+
+genes with a phenotype in both lines: 682
+  all shared: n 682, EM kappa 0.13, gamma spearman 0.17, buffered K 0.25 R 0.18, both 45, P(buffered R | buffered K) 0.27 vs 0.15
+    {'buffered': {'buffered': 45, 'indeterminate': 75, 'sensitive': 0}, 'indeterminate': {'buffered': 120, 'indeterminate': 431, 'sensitive': 5}, 'sensitive': {'buffered': 3, 'indeterminate': 3, 'sensitive': 0}}
+  safe in both: n 161, EM kappa 0.25, gamma spearman 0.11, buffered K 0.27 R 0.19, both 16, P(buffered R | buffered K) 0.36 vs 0.13
+    {'buffered': {'buffered': 16, 'indeterminate': 15}, 'indeterminate': {'buffered': 27, 'indeterminate': 100}, 'sensitive': {'buffered': 1, 'indeterminate': 2}}
+
+complexes (EM buffered share, all phenotype groups; safe in brackets)
+  proteasome             K562 n  18 buf 0.67 (0.64, n 11) | RPE1 n   9 buf 1.00 (1.00, n 6)
+  RNA Pol II             K562 n   9 buf 0.56 (0.57, n 7) | RPE1 n   4 buf 0.25 (0.25, n 4)
+  RNA Pol I/III          K562 n  10 buf 0.20 (0.25, n 4) | RPE1 n   3 buf 0.00 (0.00, n 2)
+  cytosolic ribosome     K562 n  55 buf 0.89 (0.97, n 31) | RPE1 n  38 buf 0.34 (0.47, n 17)
+  mito ribosome          K562 n  37 buf 0.05 (0.06, n 17) | RPE1 n  60 buf 0.12 (0.11, n 57)
+  CCT chaperonin         K562 n   6 buf 0.83 (nan, n 0) | RPE1 n   5 buf 0.00 (0.00, n 1)
+  eIF3                   K562 n   5 buf 0.40 (0.50, n 2) | RPE1 n   8 buf 0.25 (0.67, n 3)
+  nuclear pore           K562 n   7 buf 0.71 (0.67, n 3) | RPE1 n  13 buf 0.00 (0.00, n 9)
+  Mediator               K562 n  13 buf 0.31 (0.27, n 11) | RPE1 n   4 buf 0.00 (0.00, n 2)
+  spliceosome SF3/SNRP   K562 n  13 buf 0.77 (0.80, n 10) | RPE1 n  10 buf 0.20 (0.20, n 5)
+  exosome                K562 n   4 buf 1.00 (1.00, n 2) | RPE1 n   3 buf 0.00 (0.00, n 3)
+  MCM/replication        K562 n  11 buf 0.55 (1.00, n 2) | RPE1 n   6 buf 0.00 (0.00, n 1)
+  tRNA synthetase        K562 n  16 buf 0.44 (0.67, n 9) | RPE1 n  18 buf 0.28 (0.20, n 10)

@@ -19,5 +19,6 @@ pert = np.where(pd.Series(g).str.startswith("neg_ctrl"), "control", pd.Series(g)
 obs = pd.DataFrame({"perturbation": pd.Categorical(pert), "guide": g, "gemgroup": ids.loc[bc, "gemgroup"].values.astype(np.int64)}, index=bc)
 var = pd.DataFrame(index=pd.Index(genes[1].values).astype(str))
 var.index = pd.Index(ad.utils.make_index_unique(var.index))
+ad.settings.allow_write_nullable_strings = False  # plain string arrays, as read by dosecurve cache
 ad.AnnData(X=X, obs=obs, var=var).write_h5ad(OUT)
 print(OUT, X.shape, obs.perturbation.value_counts().head(3).to_dict(), "groups", obs.perturbation.nunique())

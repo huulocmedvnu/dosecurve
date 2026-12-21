@@ -1,0 +1,6 @@
+probability >= 0.5: n 2897, false 0.119; without tau 0.6: 0.071
+  by tau: 0 n 1668 false 0.047, 0.3 n 927 false 0.115, 0.6 n 302 false 0.526
+probability >= 0.8: n 1649, false 0.098; without tau 0.6: 0.066
+  by tau: 0 n 1059 false 0.044, 0.3 n 489 false 0.112, 0.6 n 101 false 0.584
+real, probability >= 0.5: n 463 of 1033, buffered 0.317
+real, probability >= 0.8: n 288 of 1033, buffered 0.299

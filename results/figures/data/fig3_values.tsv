@@ -1,0 +1,80 @@
+panel	method	cls	value	n	tertile	T_median	buffered	lo	hi	group	graded	gene	model	count	p	bin	observed	se	g1	g4
+3a	Song PS	buffered	0.2657	463																
+3a	Mixscale	buffered	0.2333	463																
+3a	Joint model	buffered	0.3175	463																
+3a	Song PS	sensitive	0.1533	463																
+3a	Mixscale	sensitive	0.1296	463																
+3a	Joint model	sensitive	0.00216	463																
+3a	Song PS	not classified	0.581	463																
+3a	Mixscale	not classified	0.6371	463																
+3a	Joint model	not classified	0.6803	463																
+3b				155	low	5.141	0.05806	0.03085	0.1067											
+3b				154	middle	20.06	0.3442	0.2737	0.4222											
+3b				154	high	42.35	0.5519	0.4731	0.6283											
+3b target test				126						joint model buffered	0.6905									
+3b target test				203						other identifiable	0.2709									
+3c counts												PSMC4	all-or-none	0	0.6301					
+3c counts												PSMC4	all-or-none	1	0.2003					
+3c counts												PSMC4	all-or-none	2	0.0919					
+3c counts												PSMC4	all-or-none	3	0.04437					
+3c counts												PSMC4	all-or-none	4	0.01975					
+3c counts												PSMC4	all-or-none	>=5	0.01351					
+3c counts												PSMC4	graded	0	0.5952					
+3c counts												PSMC4	graded	1	0.274					
+3c counts												PSMC4	graded	2	0.09148					
+3c counts												PSMC4	graded	3	0.02765					
+3c counts												PSMC4	graded	4	0.00815					
+3c counts												PSMC4	graded	>=5	0.003515					
+3c counts												PSMC4	observed	0	0.6157					
+3c counts												PSMC4	observed	1	0.2355					
+3c counts												PSMC4	observed	2	0.1074					
+3c counts												PSMC4	observed	3	0.02479					
+3c counts												PSMC4	observed	4	0.0124					
+3c counts												PSMC4	observed	>=5	0.004132					
+3c response												PSMC4				0	536.1	30.47	458.5	514.5
+3c response												PSMC4				1	260.8	44.83	374.5	237.4
+3c response												PSMC4				2	125.8	42.41	330.6	154.2
+3c response												PSMC4				>=3	85.92	45.26	278.5	97.18
+3c counts												POLR2B	all-or-none	0	0.7276					
+3c counts												POLR2B	all-or-none	1	0.1672					
+3c counts												POLR2B	all-or-none	2	0.06092					
+3c counts												POLR2B	all-or-none	3	0.02641					
+3c counts												POLR2B	all-or-none	4	0.01099					
+3c counts												POLR2B	all-or-none	>=5	0.006948					
+3c counts												POLR2B	graded	0	0.7154					
+3c counts												POLR2B	graded	1	0.1924					
+3c counts												POLR2B	graded	2	0.0622					
+3c counts												POLR2B	graded	3	0.02031					
+3c counts												POLR2B	graded	4	0.006594					
+3c counts												POLR2B	graded	>=5	0.003151					
+3c counts												POLR2B	observed	0	0.7312					
+3c counts												POLR2B	observed	1	0.1531					
+3c counts												POLR2B	observed	2	0.07812					
+3c counts												POLR2B	observed	3	0.025					
+3c counts												POLR2B	observed	4	0.009375					
+3c counts												POLR2B	observed	>=5	0.003125					
+3c response												POLR2B				0	316	13.94	294.2	302.5
+3c response												POLR2B				1	127.8	27.89	179.4	77.06
+3c response												POLR2B				2	43.95	23.92	139.6	29.97
+3c response												POLR2B				>=3	15.49	20.43	113.5	15.08
+3c counts												RPS19	observed	0.05	0.7227					
+3c counts												RPS19	observed	0.15	0.09716					
+3c counts												RPS19	observed	0.25	0.04976					
+3c counts												RPS19	observed	0.35	0.03081					
+3c counts												RPS19	observed	0.45	0.02607					
+3c counts												RPS19	observed	0.55	0.02133					
+3c counts												RPS19	observed	0.65	0.01896					
+3c counts												RPS19	observed	0.75	0.009479					
+3c counts												RPS19	observed	0.85	0.01422					
+3c counts												RPS19	observed	0.95	0.00237					
+3c counts												RPS19	observed	1.05	0.004739					
+3c counts												RPS19	observed	1.15	0					
+3c counts												RPS19	observed	1.25	0					
+3c counts												RPS19	observed	1.35	0					
+3c counts												RPS19	observed	1.45	0.00237					
+3c counts												RPS19	observed	1.55	0					
+3c response												RPS19				q1	582.6	13.77	527.3	591.1
+3c response												RPS19				q2	598.5	12.41	522.1	568.2
+3c response												RPS19				q3	561.6	16.09	516.4	544.5
+3c response												RPS19				q4	442.8	21.78	495.5	471
+3c response												RPS19				q5	102.7	17.26	303.9	129.5

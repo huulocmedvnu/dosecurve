@@ -1,0 +1,6 @@
+B20: phenotype groups 1102, class changed between seeds 57 (0.052); in regime 19 of 463
+  seed0: all B 258 S 8 | FDR B 0 S 0 | regime n 463: B 0.292 S 0.002, FDR B 0.000 S 0.000
+  seed1: all B 275 S 8 | FDR B 0 S 0 | regime n 463: B 0.309 S 0.004, FDR B 0.000 S 0.000
+B200: phenotype groups 1102, class changed between seeds 22 (0.020); in regime 7 of 463
+  seed0: all B 293 S 9 | FDR B 183 S 4 | regime n 463: B 0.317 S 0.002, FDR B 0.238 S 0.000
+  seed1: all B 297 S 9 | FDR B 167 S 4 | regime n 463: B 0.320 S 0.002, FDR B 0.216 S 0.000

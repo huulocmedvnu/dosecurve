@@ -1,0 +1,29 @@
+[joint] reference controls 8576 (held out 2909), modelled genes 8743, batches 1, 0.1s
+[joint] 3393 groups in 336.0s (bootstrap 275 groups, 265.8s wall)
+[prof] scores: 333.3 thread-s
+[prof] gamma profile: 230.2 thread-s
+[prof] dose_mid EM: 20.8 thread-s
+[prof] regcal: 7.8 thread-s
+[prof] bootstrap: 265.8 thread-s
+[prof] n_de fit_beta: 123.3 thread-s
+[prof] dense: 6.8 thread-s
+[prof] EM calls 494278, iterations 9644996, mean 19.5
+[joint] BH p threshold 4.533e-2; classified 1504 (buffered 212, sensitive 14, indeterminate 1278); total 336.1s
+      336.16 real      2882.72 user        20.07 sys
+          4097507328  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              373506  page reclaims
+                  16  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   6  voluntary context switches
+             3838602  involuntary context switches
+      39353629878591  instructions retired
+       8824797267791  cycles elapsed
+           772247152  peak memory footprint

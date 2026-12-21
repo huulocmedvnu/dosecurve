@@ -1,0 +1,22 @@
+[ps] control 'control' 11485 cells; 2393 groups; 8749 genes
+[ps] control matrix ready 2.8s (nnz 30175145, reference 8576, held out 2909)
+[ps] 3393 perturbations in 6.5s
+[ps] kept 315 fits, buffered 213, sensitive 102; total 9.3s
+        9.38 real        42.92 user         3.05 sys
+          4526178304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               67029  page reclaims
+              212535  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 112  voluntary context switches
+              401345  involuntary context switches
+        384429847903  instructions retired
+        147910907517  cycles elapsed
+          1063308960  peak memory footprint

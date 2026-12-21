@@ -1,0 +1,15 @@
+	Song PS two-step	Mixscale-style two-step	Joint cross-fitted
+mock_n	1000.0	1000.0	1000.0
+mock_p05	1.0	1.0	0.043
+mock_classified	0.028	0.032	0.0
+mock_de_median	928.5	7.0	20.0
+mock_de_mean	943.585	9.274	26.503
+real_classified	287.0	277.0	226.0
+real_buffered	197.0	194.0	212.0
+real_sensitive	90.0	83.0	14.0
+real_indeterminate	0.0	0.0	1240.0
+half_both_classified	197.0	60.0	37.0
+half_kappa	0.14253380535082122	0.20854271356783918	1.0
+half_agree	0.6192893401015228	0.65	1.0
+half_kappa_3state	0.5241439359879807	0.39329679676158896	0.4998667022127436
+half_spearman_dose	0.04606748408773249	0.3702015922110071	0.6160891577621367

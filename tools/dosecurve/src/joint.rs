@@ -171,8 +171,13 @@ fn kgrid() -> [f64; NK] {
     k
 }
 fn ggrid() -> Vec<f64> {
-    // 0.25 .. 4, 17 values, log spaced
-    (0..17).map(|i| (0.25f64.ln() + i as f64 * (16f64.ln() / 16.0)).exp()).collect()
+    // default 0.25 .. 4, 17 values, log spaced; DOSE_GN (odd) and DOSE_GMAX
+    // change the number of values and the range (1 / GMAX .. GMAX)
+    let n: usize = std::env::var("DOSE_GN").ok().and_then(|x| x.parse().ok()).unwrap_or(17);
+    let gmax: f64 = std::env::var("DOSE_GMAX").ok().and_then(|x| x.parse().ok()).unwrap_or(4.0);
+    let lo = (1.0 / gmax).ln();
+    let step = 2.0 * gmax.ln() / (n - 1) as f64;
+    (0..n).map(|i| (lo + i as f64 * step).exp()).collect()
 }
 
 #[inline]
@@ -668,6 +673,9 @@ fn fit_beta(d: &Dense, rf: &Ref, sel: &[usize], h: &[f64]) -> (Vec<f64>, Vec<f64
         se[dg] = 1e6;
     }
     let (mut pm, lfsr) = ash(&bhat, &se);
+    if noash() {
+        pm = bhat.clone();
+    }
     if let Some(dg) = d.drop {
         pm[dg] = 0.0;
     }
@@ -741,7 +749,17 @@ impl JRes {
     }
 }
 
-const DP: usize = 4;
+const DP: usize = 6;
+/// degree of the log-polynomial prior (DOSE_DEG, default 4, at most DP)
+fn prior_deg() -> usize {
+    std::env::var("DOSE_DEG").ok().and_then(|x| x.parse().ok()).unwrap_or(4).clamp(1, DP)
+}
+fn noash() -> bool {
+    std::env::var("DOSE_NOASH").map_or(false, |x| x == "1")
+}
+fn nocf() -> bool {
+    std::env::var("DOSE_NOCF").map_or(false, |x| x == "1")
+}
 
 static PROF: [std::sync::atomic::AtomicU64; 8] = [const { std::sync::atomic::AtomicU64::new(0) }; 8];
 static EMIT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
@@ -880,7 +898,7 @@ fn em(u: &[f64], fold: &[usize], vc: &[f64], nbl: &[f64], init: Option<EmState>,
     // prior on h: escaper mass at 0 + smooth log-polynomial density (degree 4)
     let phi: Vec<[f64; DP]> = hk.iter().map(|&k| {
         let t = 2.0 * k - 1.0;
-        [t, t * t, t * t * t, t * t * t * t]
+        [t, t * t, t * t * t, t * t * t * t, t.powi(5), t.powi(6)]
     }).collect();
     let poly_pi = |p0: f64, th: &[f64; DP]| -> [f64; NK] {
         let mut pi = [0f64; NK];
@@ -998,6 +1016,16 @@ fn em(u: &[f64], fold: &[usize], vc: &[f64], nbl: &[f64], init: Option<EmState>,
             for d in 0..DP {
                 hm[d][d] += 1e-3 * wk + 1e-6;
             }
+            // coefficients above the prior degree stay at 0
+            let deg = prior_deg();
+            for d in deg..DP {
+                g[d] = 0.0;
+                for e in 0..DP {
+                    hm[d][e] = 0.0;
+                    hm[e][d] = 0.0;
+                }
+                hm[d][d] = 1.0;
+            }
             if let Some(stp) = solve_spd(&hm, &g) {
                 for d in 0..DP {
                     st.th[d] = (st.th[d] + stp[d]).clamp(-60.0, 60.0);
@@ -1057,14 +1085,14 @@ fn em(u: &[f64], fold: &[usize], vc: &[f64], nbl: &[f64], init: Option<EmState>,
     // SQUAREM acceleration (Varadhan and Roland 2008) on the transformed
     // parameters, with a monotone safeguard: an extrapolated point is kept only
     // if its loglik is not below that of the last plain EM step.
-    let enc = |s: &EmState| -> [f64; 8] {
+    let enc = |s: &EmState| -> [f64; 10] {
         let p = s.p0.clamp(1e-6, 1.0 - 1e-6);
-        [(p / (1.0 - p)).ln(), s.th[0], s.th[1], s.th[2], s.th[3], s.m[0], s.m[1], s.t.max(1e-9).ln()]
+        [(p / (1.0 - p)).ln(), s.th[0], s.th[1], s.th[2], s.th[3], s.m[0], s.m[1], s.t.max(1e-9).ln(), s.th[4], s.th[5]]
     };
-    let dec = |x: &[f64; 8], t_on: bool| -> EmState {
+    let dec = |x: &[f64; 10], t_on: bool| -> EmState {
         EmState {
             p0: (1.0 / (1.0 + (-x[0]).exp())).clamp(1e-4, 0.9),
-            th: [x[1].clamp(-60.0, 60.0), x[2].clamp(-60.0, 60.0), x[3].clamp(-60.0, 60.0), x[4].clamp(-60.0, 60.0)],
+            th: [x[1].clamp(-60.0, 60.0), x[2].clamp(-60.0, 60.0), x[3].clamp(-60.0, 60.0), x[4].clamp(-60.0, 60.0), x[8].clamp(-60.0, 60.0), x[9].clamp(-60.0, 60.0)],
             m: [x[5].max(0.0), x[6].max(0.0)],
             t: if t_on { x[7].exp().clamp(1e-6, 4.0) } else { 0.0 },
         }
@@ -1105,9 +1133,9 @@ fn em(u: &[f64], fold: &[usize], vc: &[f64], nbl: &[f64], init: Option<EmState>,
         }
         let mut rr = 0.0;
         let mut vv = 0.0;
-        let mut r = [0f64; 8];
-        let mut v = [0f64; 8];
-        for k in 0..8 {
+        let mut r = [0f64; 10];
+        let mut v = [0f64; 10];
+        for k in 0..10 {
             r[k] = x1[k] - x0[k];
             v[k] = x2[k] - 2.0 * x1[k] + x0[k];
             rr += r[k] * r[k];
@@ -1120,8 +1148,8 @@ fn em(u: &[f64], fold: &[usize], vc: &[f64], nbl: &[f64], init: Option<EmState>,
             continue;
         }
         let alpha = alpha.max(-50.0);
-        let mut xn = [0f64; 8];
-        for k in 0..8 {
+        let mut xn = [0f64; 10];
+        for k in 0..10 {
             xn[k] = x0[k] - 2.0 * alpha * r[k] + alpha * alpha * v[k];
         }
         let mut sn = dec(&xn, t_on);
@@ -1159,7 +1187,7 @@ fn prior_pi(p0: f64, th: &[f64; DP]) -> [f64; NK] {
     let mut mx = f64::NEG_INFINITY;
     for j in 1..NK {
         let t = 2.0 * hg[j] - 1.0;
-        let f = [t, t * t, t * t * t, t * t * t * t];
+        let f = [t, t * t, t * t * t, t * t * t * t, t.powi(5), t.powi(6)];
         e[j] = (0..DP).map(|d| th[d] * f[d]).sum::<f64>();
         mx = mx.max(e[j]);
     }
@@ -1192,7 +1220,7 @@ fn cell_ll(x: &LikIn, th: &[f64; 8]) -> Vec<f64> {
     let g = th[0].exp();
     let nbl = nb_table(x.cnt, x.lib, x.a, x.r, g);
     let p0 = 1.0 / (1.0 + (-th[3]).exp());
-    let pi = prior_pi(p0, &[th[4], th[5], th[6], th[7]]);
+    let pi = prior_pi(p0, &[th[4], th[5], th[6], th[7], 0.0, 0.0]);
     let hk = hgrid();
     let mut lpi = [0f64; NK];
     for j in 0..NK {
@@ -1417,8 +1445,11 @@ fn boot_linear(fold: &[usize], cs: [&CStat; 2], tc: &[f64], lin: EmState, a: f64
         b0 = b1;
     }
     let _ = &mut up;
-    let exceed = exceed.min(kstop);
-    (1 + exceed) as f64 / (nb + 1) as f64
+    if exceed >= kstop && b0 < nb {
+        // stopped early: sequential Monte Carlo p value (Besag and Clifford)
+        return (exceed as f64 / b0 as f64).min(1.0);
+    }
+    (1 + exceed.min(kstop)) as f64 / (nb + 1) as f64
 }
 
 /// Regression calibration estimate of gamma (robust to the shape of
@@ -1645,8 +1676,9 @@ fn one_joint(c: &Cache, rf: &Ref, gid: &HashMap<&str, usize>, name: &str, all: &
         // cross-fitted scores: beta from fold f scores fold 1 - f
         let mut tf = [0f64; 2];
         let tp = Instant::now();
+        let sel_all: Vec<usize> = (0..n).collect();
         for f in 0..2 {
-            let (w, _, _) = fit_beta(&d, rf, &sel[f], &h);
+            let (w, _, _) = if nocf() { fit_beta(&d, rf, &sel_all, &h) } else { fit_beta(&d, rf, &sel[f], &h) };
             let wc = wconst(rf, &w);
             let cs = ctrl_score(rf, &w);
             // per cell variance: cell noise + error of the per batch centring

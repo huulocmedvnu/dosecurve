@@ -1,0 +1,7 @@
+groups: gamma 1 900, gamma 2 887, gamma 0.5 900
+default joint rule: false nonlinear 0.131, power buffered 0.223, power sensitive 0.168, call share 0.209
+default song rule: false nonlinear 0.347, power buffered 0.098, power sensitive 0.273, call share 0.337
+default mix rule: false nonlinear 0.297, power buffered 0.103, power sensitive 0.232, call share 0.298
+joint at false rate <= 0.131: false 0.131 power buffered 0.227 sensitive 0.170 | at call share 0.209: false 0.131 buffered 0.223 sensitive 0.168 | partial AUC (false <= 0.2) buffered 0.118 sensitive 0.098
+song  at false rate <= 0.131: false 0.131 power buffered 0.001 sensitive 0.122 | at call share 0.209: false 0.233 buffered 0.027 sensitive 0.197 | partial AUC (false <= 0.2) buffered 0.003 sensitive 0.091
+mix   at false rate <= 0.131: false 0.131 power buffered 0.012 sensitive 0.116 | at call share 0.209: false 0.223 buffered 0.052 sensitive 0.183 | partial AUC (false <= 0.2) buffered 0.009 sensitive 0.086

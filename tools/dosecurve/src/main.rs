@@ -92,6 +92,39 @@ fn main() -> Result<()> {
             let only = opt(&a, "--only").map(|s| s.split(',').map(String::from).collect());
             joint::run(&a[2], &a[3], &prm, only)
         }
+        "doserule" => {
+            // doserule <cells.tsv: gene, x, score> <out.tsv>: two-step class rule
+            // (response max(score, 0) / max score, 10 rank bins of x, LL.4 fit,
+            // classified if h(0) - h(1) >= 0.2, buffered if ED50 <= 0.5)
+            use std::collections::BTreeMap;
+            use std::io::Write;
+            let txt = std::fs::read_to_string(&a[2])?;
+            let mut g: BTreeMap<String, (Vec<f64>, Vec<f64>)> = BTreeMap::new();
+            for l in txt.lines().skip(1) {
+                let f: Vec<&str> = l.split('\t').collect();
+                let e = g.entry(f[0].to_string()).or_default();
+                e.0.push(f[1].parse()?);
+                e.1.push(f[2].parse()?);
+            }
+            let mut w = std::io::BufWriter::new(std::fs::File::create(&a[3])?);
+            writeln!(w, "gene\tn\ted50\th0\th1\tdelta\tclass")?;
+            for (name, (xs, z)) in g {
+                let zmax = z.iter().cloned().fold(0.0, f64::max).max(1e-9);
+                let ps_: Vec<f64> = z.iter().map(|&v| v.max(0.0) / zmax).collect();
+                let bins = ps::make_bins(&xs, &ps_, 10, ps::BinMode::Rank);
+                let bx: Vec<f64> = bins.iter().map(|b| b.0).collect();
+                let by: Vec<f64> = bins.iter().map(|b| b.1).collect();
+                match hill::fit_ll4(&bx, &by, None) {
+                    Some(f) => {
+                        let (h0, h1) = (hill::predict(&f, 0.0), hill::predict(&f, 1.0));
+                        let cls = if h0 - h1 >= 0.2 { if f.e <= 0.5 { "buffered" } else { "sensitive" } } else { "NA" };
+                        writeln!(w, "{name}\t{}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{cls}", xs.len(), f.e, h0, h1, h0 - h1)?;
+                    }
+                    None => writeln!(w, "{name}\t{}\tNaN\tNaN\tNaN\tNaN\tfit_failed", xs.len())?,
+                }
+            }
+            Ok(())
+        }
         _ => bail!("{USAGE}"),
     }
 }

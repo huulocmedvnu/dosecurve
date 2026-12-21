@@ -68,7 +68,7 @@ tab = S.groupby(key + ["seed"]).apply(lambda x: pd.Series(dict(
     n=len(x), song=x.song.isin(NL).mean(), mix=x.mix.isin(NL).mean(), em=x.em.isin(NL).mean(),
     em_buf=(x.em == "buffered").mean(), edge_in_false=x.edge[x.false].mean() if x.false.any() else np.nan,
     T=x["T"].median(), nde=x.n_de_lfsr.median())), include_groups=False).reset_index()
-tab.to_csv(f"{EFF}/fpr.tsv", sep="\t", index=False)
+tab.to_csv(os.environ.get("FPR_OUT", f"{EFF}/fpr.tsv"), sep="\t", index=False)
 safe_set = set(map(tuple, tab[(tab.seed == "1") & (tab.em <= 0.10)][key].values))
 S["safe"] = [int((e, d, t) in safe_set) for e, d, t in S[key].values]
 pd.set_option("display.width", 200)
@@ -81,9 +81,13 @@ print("\nby effect level, seed 2:", t2.groupby("eff")[["song", "mix", "em"]].mea
 tr, te = S[S.seed == "1"], S[S.seed == "2"]
 clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, random_state=1).fit(tr[FEAT], tr.safe)
 te = te.assign(p=clf.predict_proba(te[FEAT])[:, 1])
+if os.environ.get("CLF_OUT"):
+    import pickle
+    pickle.dump(clf, open(os.environ["CLF_OUT"], "wb"))
+    S.to_csv(os.environ["CLF_OUT"] + ".train.tsv", sep="\t", index=False)
 print(f"\nclassifier: train {len(tr)}, test AUC {roc_auc_score(te.safe, te.p):.3f}")
 if os.environ.get("PRED"):
-    te[["eff", "dose", "tau", "safe", "p", "false", "em", "song", "mix", "gamma"]].to_csv(os.environ["PRED"], sep="\t", index=False)
+    te[["eff", "dose", "tau", "safe", "p", "false", "em", "song", "mix", "gamma", "T", "n_de_lfsr", "target_ctrl_mean", "mean_k"]].to_csv(os.environ["PRED"], sep="\t", index=False)
 for thr in (0.5, 0.8):
     k = te[te.p >= thr]
     print(f"  P >= {thr}: kept {len(k)/len(te):.2f}, truly safe {k.safe.mean():.2f}, EM false rate in kept {k.false.mean():.3f}, Song {k.song.isin(NL).mean():.3f}, Mix {k.mix.isin(NL).mean():.3f}")
@@ -109,7 +113,8 @@ med = S[S.eff == "medium"][FEAT]
 ood = lambda q: ((r[FEAT] < q[0]) | (r[FEAT] > q[1])).any(axis=1).mean()
 print(f"\nreal groups {len(r)}: outside sim 1-99% range on any feature: medium only {ood((med.quantile(.01), med.quantile(.99))):.2f}, all levels {ood((lo, hi)):.2f}")
 print("  per feature (all levels):", ((r[FEAT] < lo) | (r[FEAT] > hi)).mean().round(2).to_dict())
-r[["n_cells", "T", "n_de_lfsr", "target_ctrl_mean", "dose_mid", "tau2", "mean_k", "p_safe", "song", "mix", "em", "gamma"]].to_csv(A[3], sep="\t")
+r["out_of_range"] = ((r[FEAT] < lo) | (r[FEAT] > hi)).any(axis=1).astype(int)
+r[["n_cells", "T", "n_de_lfsr", "target_ctrl_mean", "dose_mid", "tau2", "mean_k", "p_safe", "song", "mix", "em", "gamma", "out_of_range"]].to_csv(A[3], sep="\t")
 for thr in (0.5, 0.8):
     print(f"  P(safe) >= {thr}: {(r.p_safe >= thr).sum()} ({(r.p_safe >= thr).mean():.2f})")
 sf = r[r.p_safe >= 0.5].copy()

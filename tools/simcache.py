@@ -26,6 +26,13 @@ ap.add_argument("--groups", type=int, default=200); ap.add_argument("--seed", ty
 ap.add_argument("--eff", type=float, default=0.5); ap.add_argument("--ngenes", type=int, default=300)
 ap.add_argument("--escape", type=float, default=0.1)
 ap.add_argument("--minsrc", type=int, default=100)
+# dose-response shape other than the power law (k^gamma):
+#   hill:  h = k^n / (K^n + k^n) * (K^n + 1)      (--p1 n, --p2 K)
+#   thresh: h = max(0, (k - k0) / (1 - k0))        (--p1 k0)
+#   step:  logistic step at k0 with slope 30, rescaled to h(0)=0, h(1)=1 (--p1 k0)
+#   sat:   h = min(1, k / k1)                      (--p1 k1)
+ap.add_argument("--shape", default="power")
+ap.add_argument("--p1", type=float, default=0.0); ap.add_argument("--p2", type=float, default=0.0)
 A = ap.parse_args()
 rng = np.random.default_rng(A.seed)
 S = A.src
@@ -61,6 +68,22 @@ rows_idx, rows_cnt, rows_lib, rows_b = [], [], [], []
 truth = []
 
 
+def shape(k):
+    if A.shape == "power":
+        return k ** A.gamma
+    if A.shape == "hill":
+        n, K = A.p1, A.p2
+        return k ** n / (K ** n + k ** n) * (K ** n + 1.0)
+    if A.shape == "thresh":
+        return max(0.0, (k - A.p1) / (1.0 - A.p1))
+    if A.shape == "step":
+        f = lambda x: 1.0 / (1.0 + np.exp(-30.0 * (x - A.p1)))
+        return (f(k) - f(0.0)) / (f(1.0) - f(0.0))
+    if A.shape == "sat":
+        return min(1.0, k / A.p1)
+    raise SystemExit("unknown shape")
+
+
 def add_row(ix, ct, b):
     rows_idx.append(ix.astype(np.uint16)); rows_cnt.append(ct.astype(np.uint16))
     rows_lib.append(float(ct.sum())); rows_b.append(b)
@@ -83,7 +106,7 @@ for gi in range(A.groups):
     for r in cells:
         k = 0.0 if rng.random() < A.escape else min(rng.beta(A.a, A.b), 0.98)
         s = np.exp(A.tau * rng.standard_normal() - 0.5 * A.tau ** 2) if A.tau > 0 else 1.0
-        h = (k ** A.gamma) * s if k > 0 else 0.0
+        h = shape(k) * s if k > 0 else 0.0
         a, b = int(indptr[r]), int(indptr[r + 1])
         ix = np.asarray(idx[a:b]).astype(np.int64)
         dense[ix] = cnt[a:b]

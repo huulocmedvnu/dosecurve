@@ -1,0 +1,77 @@
+seed 2 false nonlinear rate at gamma = 1 (EM buffered share, share of EM false calls at gamma 4)
+medium bimod0.2 tau 0.3 | T  46.9 DE   162 | Song 0.59 Mix 0.57 EM 0.33 (0.28, edge 0.86) | safe 0
+medium bimod0.4 tau 0.3 | T  29.8 DE   102 | Song 0.57 Mix 0.55 EM 0.21 (0.19, edge 0.90) | safe 0
+medium bimod0.6 tau 0.3 | T  10.5 DE    42 | Song 0.61 Mix 0.61 EM 0.04 (0.03, edge 0.67) | safe 0
+medium extreme tau 0.0 | T  57.0 DE   187 | Song 0.63 Mix 0.63 EM 0.17 (0.06, edge 0.16) | safe 0
+medium extreme tau 0.3 | T  57.3 DE   193 | Song 0.57 Mix 0.52 EM 0.43 (0.42, edge 0.97) | safe 0
+medium extreme tau 0.6 | T  58.0 DE   189 | Song 0.43 Mix 0.17 EM 0.93 (0.87, edge 0.94) | safe 0
+medium high    tau 0.0 | T  52.0 DE   178 | Song 0.56 Mix 0.54 EM 0.05 (0.01, edge 0.12) | safe 1
+medium high    tau 0.3 | T  53.9 DE   182 | Song 0.37 Mix 0.33 EM 0.50 (0.50, edge 0.92) | safe 0
+medium high    tau 0.6 | T  49.8 DE   170 | Song 0.31 Mix 0.12 EM 0.93 (0.93, edge 0.99) | safe 0
+medium moder   tau 0.0 | T  37.2 DE   128 | Song 0.35 Mix 0.31 EM 0.03 (0.00, edge 0.00) | safe 1
+medium moder   tau 0.3 | T  36.8 DE   128 | Song 0.33 Mix 0.26 EM 0.10 (0.10, edge 0.33) | safe 1
+medium moder   tau 0.6 | T  35.5 DE   122 | Song 0.15 Mix 0.06 EM 0.79 (0.79, edge 0.81) | safe 0
+medium spread  tau 0.0 | T  17.0 DE    62 | Song 0.25 Mix 0.21 EM 0.04 (0.01, edge 0.00) | safe 1
+medium spread  tau 0.3 | T  18.9 DE    66 | Song 0.22 Mix 0.13 EM 0.06 (0.06, edge 0.22) | safe 1
+medium spread  tau 0.6 | T  18.3 DE    64 | Song 0.20 Mix 0.10 EM 0.38 (0.38, edge 0.35) | safe 0
+strong bimod0.2 tau 0.3 | T  81.7 DE   944 | Song 0.62 Mix 0.63 EM 0.51 (0.46, edge 0.91) | safe 0
+strong bimod0.4 tau 0.3 | T  49.7 DE   518 | Song 0.59 Mix 0.59 EM 0.32 (0.29, edge 0.92) | safe 0
+strong bimod0.6 tau 0.3 | T  22.9 DE   166 | Song 0.60 Mix 0.58 EM 0.14 (0.13, edge 0.86) | safe 0
+strong extreme tau 0.0 | T  89.4 DE  1072 | Song 0.54 Mix 0.55 EM 0.30 (0.05, edge 0.13) | safe 0
+strong extreme tau 0.3 | T  88.7 DE  1057 | Song 0.47 Mix 0.47 EM 0.54 (0.54, edge 1.00) | safe 0
+strong extreme tau 0.6 | T  90.2 DE  1084 | Song 0.39 Mix 0.19 EM 0.97 (0.95, edge 0.97) | safe 0
+strong high    tau 0.0 | T  84.0 DE  1022 | Song 0.60 Mix 0.59 EM 0.04 (0.01, edge 0.33) | safe 1
+strong high    tau 0.3 | T  82.7 DE   992 | Song 0.41 Mix 0.38 EM 0.57 (0.57, edge 0.99) | safe 0
+strong high    tau 0.6 | T  77.1 DE   944 | Song 0.30 Mix 0.15 EM 0.97 (0.97, edge 0.99) | safe 0
+strong moder   tau 0.0 | T  57.1 DE   624 | Song 0.31 Mix 0.29 EM 0.05 (0.02, edge 0.00) | safe 1
+strong moder   tau 0.3 | T  60.3 DE   676 | Song 0.30 Mix 0.24 EM 0.17 (0.17, edge 0.23) | safe 0
+strong moder   tau 0.6 | T  55.3 DE   638 | Song 0.15 Mix 0.06 EM 0.87 (0.86, edge 0.78) | safe 0
+strong spread  tau 0.0 | T  32.8 DE   268 | Song 0.26 Mix 0.23 EM 0.03 (0.01, edge 0.00) | safe 1
+strong spread  tau 0.3 | T  29.4 DE   261 | Song 0.18 Mix 0.15 EM 0.08 (0.05, edge 0.08) | safe 1
+strong spread  tau 0.6 | T  32.9 DE   284 | Song 0.18 Mix 0.08 EM 0.50 (0.50, edge 0.39) | safe 0
+ultra  extreme tau 0.0 | T 199.2 DE  5409 | Song 0.53 Mix 0.53 EM 0.63 (0.52, edge 0.80) | safe 0
+ultra  extreme tau 0.3 | T 195.6 DE  5418 | Song 0.49 Mix 0.50 EM 0.69 (0.68, edge 0.99) | safe 0
+ultra  high    tau 0.0 | T 181.2 DE  5180 | Song 0.56 Mix 0.56 EM 0.23 (0.04, edge 0.03) | safe 0
+ultra  high    tau 0.3 | T 179.9 DE  5202 | Song 0.35 Mix 0.35 EM 0.65 (0.65, edge 0.97) | safe 0
+ultra  moder   tau 0.0 | T 138.6 DE  4273 | Song 0.41 Mix 0.43 EM 0.05 (0.01, edge 0.00) | safe 1
+ultra  moder   tau 0.3 | T 138.8 DE  4206 | Song 0.31 Mix 0.30 EM 0.13 (0.12, edge 0.26) | safe 0
+ultra  spread  tau 0.0 | T  79.0 DE  2382 | Song 0.33 Mix 0.32 EM 0.05 (0.01, edge 0.00) | safe 1
+ultra  spread  tau 0.3 | T  78.6 DE  2406 | Song 0.18 Mix 0.19 EM 0.07 (0.07, edge 0.09) | safe 1
+weak   extreme tau 0.0 | T  23.3 DE    84 | Song 0.57 Mix 0.57 EM 0.03 (0.03, edge 1.00) | safe 1
+weak   extreme tau 0.3 | T  23.4 DE    85 | Song 0.47 Mix 0.44 EM 0.10 (0.06, edge 0.60) | safe 0
+weak   extreme tau 0.6 | T  25.8 DE    91 | Song 0.47 Mix 0.17 EM 0.75 (0.74, edge 0.99) | safe 0
+weak   high    tau 0.0 | T  21.3 DE    77 | Song 0.49 Mix 0.45 EM 0.03 (0.03, edge 0.80) | safe 1
+weak   high    tau 0.3 | T  19.5 DE    70 | Song 0.42 Mix 0.37 EM 0.15 (0.15, edge 0.91) | safe 0
+weak   high    tau 0.6 | T  18.9 DE    71 | Song 0.25 Mix 0.07 EM 0.74 (0.74, edge 0.99) | safe 0
+weak   moder   tau 0.0 | T  14.1 DE    50 | Song 0.26 Mix 0.21 EM 0.05 (0.03, edge 0.29) | safe 1
+weak   moder   tau 0.3 | T  12.8 DE    45 | Song 0.18 Mix 0.16 EM 0.07 (0.07, edge 0.80) | safe 1
+weak   moder   tau 0.6 | T  15.6 DE    50 | Song 0.23 Mix 0.08 EM 0.56 (0.55, edge 0.82) | safe 0
+weak   spread  tau 0.0 | T   5.8 DE    23 | Song 0.16 Mix 0.09 EM 0.03 (0.02, edge 0.00) | safe 1
+weak   spread  tau 0.3 | T   5.9 DE    23 | Song 0.17 Mix 0.13 EM 0.04 (0.03, edge 0.33) | safe 1
+weak   spread  tau 0.6 | T   6.0 DE    22 | Song 0.27 Mix 0.05 EM 0.23 (0.23, edge 0.47) | safe 0
+
+by effect level, seed 2: {'medium': {'song': 0.41, 'mix': 0.34, 'em': 0.33}, 'strong': {'song': 0.39, 'mix': 0.35, 'em': 0.4}, 'ultra': {'song': 0.39, 'mix': 0.4, 'em': 0.31}, 'weak': {'song': 0.33, 'mix': 0.23, 'em': 0.23}}
+
+classifier: train 7487, test AUC 0.946
+  P >= 0.5: kept 0.39, truly safe 0.80, EM false rate in kept 0.119, Song 0.323, Mix 0.287
+  P >= 0.8: kept 0.22, truly safe 0.89, EM false rate in kept 0.098, Song 0.411, Mix 0.372
+  bimod0.2: n 300, EM false 0.42, mapped safe 0.01, EM false among mapped safe 1.00
+  bimod0.4: n 300, EM false 0.26, mapped safe 0.06, EM false among mapped safe 0.59
+  bimod0.6: n 300, EM false 0.09, mapped safe 0.10, EM false among mapped safe 0.17
+  non-bimodal kept: EM false 0.115
+
+real groups 1033: outside sim 1-99% range on any feature: medium only 0.77, all levels 0.29
+  per feature (all levels): {'dose_mid': 0.0, 'ltau': 0.07, 'mean_k': 0.12, 'ltmean': 0.02, 'ln': 0.02, 'lT': 0.08, 'lde': 0.11}
+  P(safe) >= 0.5: 463 (0.45)
+  P(safe) >= 0.8: 288 (0.28)
+
+safe regime n = 463
+  song  buffered 0.27 sensitive 0.15
+  mix   buffered 0.23 sensitive 0.13
+  em    buffered 0.32 sensitive 0.00
+  by T tertile:
+        n      T  em_buf  edge  song_sen  mix_sen
+Tq                                               
+low   155   5.14    0.06  0.37      0.11     0.04
+mid   154  20.06    0.34  0.49      0.15     0.14
+high  154  42.35    0.55  0.39      0.20     0.21
