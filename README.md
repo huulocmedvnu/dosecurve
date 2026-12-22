@@ -1,6 +1,6 @@
 # dosecurve
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23936123.svg)](https://doi.org/10.5281/zenodo.23936123)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25516370.svg)](https://doi.org/10.5281/zenodo.25516370)
 
 Cross-fitted joint modelling of knockdown and transcriptional response in single-cell CRISPRi perturbation screens.
 
@@ -108,4 +108,4 @@ MIT, see `LICENSE`.
 
 Tran THL, Nguyen TV. Calibrated dose-response labels for single-cell CRISPRi perturbations by cross-fitted joint modelling.
 
-Software: Tran THL. dosecurve v1.1.0. Zenodo. https://doi.org/10.5281/zenodo.23936123
+Software: Tran THL. dosecurve v1.1.0. Zenodo. https://doi.org/10.5281/zenodo.25516370
